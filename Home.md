@@ -1,1 +1,136 @@
-Welcome to the mock wiki!
+# Mock
+
+Mock is a tool for building packages. It can build packages for different architectures and different Fedora or RHEL versions than the build host has. Mock creates chroots and builds packages in them. Its only task is to reliably populate a chroot and attempt to build a package in that chroot.
+
+Mock also offers a multi-package tool, mockchain, that can build chains of packages that depend on each other.
+
+Mock is capable of building SRPMs  from source configuration management if the mock-scm package is present, then building the SRPM into RPMs. See --scm-enable in the documentation.
+
+## Status
+
+Mock is currently being used for all Fedora builds. It is called by [Koji](https://fedoraproject.org/wiki/Koji) and [Copr](https://copr.fedorainfracloud.org) to build chroots and packages.
+
+## Release Notes
+* [1.2.20](release-notes/1.2.20)
+* [1.2.19](release-notes/1.2.19)
+* [1.2.18](release-notes/1.2.18)
+* [1.2.17](release-notes/1.2.17)
+* [1.2.16](release-notes/1.2.16)
+* [1.2.15](release-notes/1.2.15)
+* [1.2.14](release-notes/1.2.14)
+* [1.2.13](release-notes/1.2.13)
+
+### Tar balls
+
+Tar balls can be found at: https://fedorahosted.org/releases/m/o/mock/
+
+## Download
+
+If you want to contribute to code, please checkout https://github.com/rpm-software-management/mock for more informations.
+
+Otherwise just run 
+
+    dnf install mock
+
+## Setup
+
+All users that are to use mock must be added to the *mock* group.
+
+    usermod -a -G mock [User name]
+
+:warning: _Mock is running some parts of code under root privileges. There are known ways how to get root access once user is in mock group (and once he is able to run mock). This is possible when user abuse the mock configuration options. Please do not add anyone who is not trustworthy to the mock group!_
+
+Configuration files are in `/etc/mock`.  Mock versions 0.8.0 and higher cache the downloaded rpm packages (via the yum_cache plugin), which speeds up subsequent builds by a considerable margin. Nevertheless, you may wish to change the default configuration to point to local repositories to speed up builds.
+
+By default, builds are done in `/var/lib/mock`, so be sure you have room. Starting with mock 0.8.0 and higher, you can change this via the 'basedir' config option.
+
+## Plugins
+
+* [bind_mount](Plugin/BindMount) - bind mountpoints inside the chroot
+* [ccache](Plugin/CCache) - compiler cache plugin
+* [chroot_scan](Plugin/ChrootScan) - allows you to retrieve build artifacts from buildroot (e.g. additional logs, coredumps)
+* [compress_logs](Plugin/CompressLogs - compress logs
+* [lvm_root](Plugin/LvmRoot) - caching buildroots using LVM
+* [mount](Plugin/Mount) - allows you to mount directories into chroot
+* [package_stat](Plugin/PackageState) - dumps list of available and installed packages
+* [pm_request](Plugin/PMRequest) - Executes package manager commands requested by processes runninng in the chroot.
+* [root_cache](Plugin/RootCache) - cache buildroots (as tar file).
+* [scm](Plugin/Scm) - SCM integration module - builds directly from Git or Svn.
+* [selinux](Plugin/SELinux) - on SELinux enabled box, this plugin will pretend, that SELinux is disabled in build environment.
+* [sign](Plugin/Sign) - call command on the produced rpm.
+* [tmpfs](Plugin/Tmpfs) - mount buildroot directory as tmpfs
+* [yum_cache](Plugin/YumCache) - mount `/var/cache/yum` of your machine to chroot
+
+## Nosync
+
+One of the reasons why mock has always been quite slow is because installing a lot of packages generates heavy IO load. But the main bottleneck regarding IO is not unpacking files from packages to disk but writing Yum DB entries. Yum DB access (used by both yum and dnf) generates a lot of `fsync`(2) calls. Those don't really make sense in mock because people generally don't try to recover mock buildroots after hardware failure. We discovered that getting rid of fsync improves the package installation speed by almost a factor of 4. Mikolaj Izdebski developed small C library 'nosync' that is LD_PRELOADed and replaces fsync family of calls with (almost) empty implementations. I added support for it in mock.
+How to activate it?
+You need to install `nosync` package (available in rawhide) and for multilib systems (x86_64) you need version for both architectures. Then it can be enabled in mock by setting
+
+    config_opts['nosync'] = True
+
+It is requires those extra steps to set up but it really pays off quickly.
+
+## Using Mock outside your git sandbox
+
+Create your SRPM using `rpmbuild -bs`. Then change to the directory where your srpm was created.
+
+Now you can start mock with
+
+    mock -r <configname> rebuild package-1.2-3.src.rpm
+
+where <configname> is the name of a configuration from `/etc/mock/`, without the `/etc/mock` path prefix and without the .cfg suffix.
+
+Note that you can track the progress of mock using the logs stored in `/var/lib/mock/<configfile>/result`
+
+## Mock on EL 6 and EL 7: Yum, and DNF
+
+Starting with the Fedora 24 builds, Mock requires DNF to run properly. Since not all parts of DNF are available on EL 6 and EL 7, Mock cannot be run there with the default configuration.
+
+There are however two workarounds available:
+
+* For one time runs it is possible to pass `--yum` as an option on the command line.
+* To make yum the default package manager, a change in `/etc/mock/site-defaults.cfg` or inside of any `/etc/mock/*.cfg` file is necessary:
+
+    config_opts['package_manager'] = 'yum'
+
+For more information, please see the [blog entry by Miroslav Suchý](http://miroslav.suchy.cz/blog/archives/2015/05/20/why_mock_does_not_work_on_el_6_and_el7_and_how_to_fix_it/index.html).
+
+## FAQ
+
+See separate page: [FAQ](FAQ)
+
+## Exit codes
+
+Mock have various exist codes to signalize problem in build. See https://github.com/rpm-software-management/mock/blob/master/py/mockbuild/exception.py#L26
+
+## Problems
+
+If you encounter a bug running mock, please file it in [Bugzilla](https://bugzilla.redhat.com/enter_bug.cgi?product=Fedora&component=mock), product "Fedora", component mock ([Open Bugs](https://bugzilla.redhat.com/buglist.cgi?query_format=advanced&product=Fedora&component=mock&bug_status=NEW&bug_status=ASSIGNED&bug_status=MODIFIED&bug_status=ON_DEV&bug_status=ON_QA&bug_status=VERIFIED&bug_status=FAILS_QA&bug_status=RELEASE_PENDING&bug_status=POST)).
+
+If your problem is specific to EPEL, then [file it](https://bugzilla.redhat.com/enter_bug.cgi?product=Fedora%20EPEL&component=mock) against the "Fedora EPEL" product instead ([Open Bugs](https://bugzilla.redhat.com/buglist.cgi?query_format=advanced&product=Fedora%20EPEL&component=mock&bug_status=NEW&bug_status=ASSIGNED&bug_status=MODIFIED&bug_status=ON_DEV&bug_status=ON_QA&bug_status=VERIFIED&bug_status=FAILS_QA&bug_status=RELEASE_PENDING&bug_status=POST)).
+
+## Generate custom config file
+
+Mock main config file is `/etc/mock/site-defaults.cfg`, which contains all defaults setting and all possible variables you can change.
+Then you have `/etc/mock/<buildroot>.cfg` for various buildroots, which contains settings for yum/dnf which are for various distribution different.
+
+When you want to alter the config you may copy one and edit it manually, however if koji is already using such an config, then you can use  `mock-config --help` for information how to generate one. E.g.:
+ `koji mock-config --tag f21-build --arch=aarch64  f21`
+
+You should not alter `site-defaults.cfg` unless you want to change settings for all users. You should put your changes to `~/.mock/user.cfg` or to `~/.config/mock.cfg`.
+
+The order of reading and evaluating configuration files is:
+
+1. /etc/mock/site-defaults.cfg
+2. /etc/mock/<buildroot>.cfg
+3. ~/.mock/user.cfg
+4. ~/.config/mock.cfg (since mock-1.2.15)
+
+## See Also
+
+* [Using Mock to test package builds](https://fedoraproject.org/wiki/Using_Mock_to_test_package_builds)  has some useful tips for using mock.
+* [Mock Setup Using Local Mirror](https://fedoraproject.org/wiki/Docs/Drafts/MockSetupUsingLocalMirror)  Setting up a local mirror using Mock.
+* [Legacy/Mock](https://fedoraproject.org/wiki/Archive:Legacy/Mock?rd=Legacy/Mock)  has some useful tips for building packages in mock for older Fedora and Red Hat Linux releases.
+* [Increase Mock performance](http://miroslav.suchy.cz/blog/archives/2015/05/28/increase_mock_performance_-_build_packages_in_memory/index.html).
+
