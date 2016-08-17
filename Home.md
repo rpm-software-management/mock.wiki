@@ -46,20 +46,20 @@ By default, builds are done in `/var/lib/mock`, so be sure you have room. Starti
 
 ## Plugins
 
-* [bind_mount](BindMount-Plugin) - bind mountpoints inside the chroot
-* [ccache](Plugin/CCache) - compiler cache plugin
-* [chroot_scan](Plugin/ChrootScan) - allows you to retrieve build artifacts from buildroot (e.g. additional logs, coredumps)
-* [compress_logs](Plugin/CompressLogs) - compress logs
-* [lvm_root](Plugin/LvmRoot) - caching buildroots using LVM
-* [mount](Plugin/Mount) - allows you to mount directories into chroot
-* [package_state](Plugin/PackageState) - dumps list of available and installed packages
-* [pm_request](Plugin/PMRequest) - Executes package manager commands requested by processes runninng in the chroot.
-* [root_cache](Plugin/RootCache) - cache buildroots (as tar file).
-* [scm](Plugin/Scm) - SCM integration module - builds directly from Git or Svn.
-* [selinux](Plugin/SELinux) - on SELinux enabled box, this plugin will pretend, that SELinux is disabled in build environment.
-* [sign](Plugin/Sign) - call command on the produced rpm.
-* [tmpfs](Plugin/Tmpfs) - mount buildroot directory as tmpfs
-* [yum_cache](Plugin/YumCache) - mount `/var/cache/yum` of your machine to chroot
+* [bind_mount](Plugin-BindMount) - bind mountpoints inside the chroot
+* [ccache](Plugin-CCache) - compiler cache plugin
+* [chroot_scan](Plugin-ChrootScan) - allows you to retrieve build artifacts from buildroot (e.g. additional logs, coredumps)
+* [compress_logs](Plugin-CompressLogs) - compress logs
+* [lvm_root](Plugin-LvmRoot) - caching buildroots using LVM
+* [mount](Plugin-Mount) - allows you to mount directories into chroot
+* [package_state](Plugin-PackageState) - dumps list of available and installed packages
+* [pm_request](Plugin-PMRequest) - Executes package manager commands requested by processes runninng in the chroot.
+* [root_cache](Plugin-RootCache) - cache buildroots (as tar file).
+* [scm](Plugin-Scm) - SCM integration module - builds directly from Git or Svn.
+* [selinux](Plugin-SELinux) - on SELinux enabled box, this plugin will pretend, that SELinux is disabled in build environment.
+* [sign](Plugin-Sign) - call command on the produced rpm.
+* [tmpfs](Plugin-Tmpfs) - mount buildroot directory as tmpfs
+* [yum_cache](Plugin-YumCache) - mount `/var/cache/yum` of your machine to chroot
 
 ## Nosync
 
