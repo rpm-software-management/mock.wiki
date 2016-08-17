@@ -1,7 +1,7 @@
 
 The ccache plugin is a compiler cache plugin. It is disabled by default and has an upper limit of 4GB of ccache data.
 
-Note: this plugin was enable by default in mock-1.2.14 and older.
+Note: this plugin was enabled by default in mock-1.2.14 and older.
 
 ## Configuration
 
