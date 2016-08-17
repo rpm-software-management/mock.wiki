@@ -11,14 +11,14 @@ Mock is capable of building SRPMs  from source configuration management if the m
 Mock is currently being used for all Fedora builds. It is called by [Koji](https://fedoraproject.org/wiki/Koji) and [Copr](https://copr.fedorainfracloud.org) to build chroots and packages.
 
 ## Release Notes
-* [1.2.20](release-notes/1.2.20)
-* [1.2.19](release-notes/1.2.19)
-* [1.2.18](release-notes/1.2.18)
-* [1.2.17](release-notes/1.2.17)
-* [1.2.16](release-notes/1.2.16)
-* [1.2.15](release-notes/1.2.15)
-* [1.2.14](release-notes/1.2.14)
-* [1.2.13](release-notes/1.2.13)
+* [1.2.20](Release-Notes-1.2.20)
+* [1.2.19](Release-Notes-1.2.19)
+* [1.2.18](Release-Notes-1.2.18)
+* [1.2.17](Release-Notes-1.2.17)
+* [1.2.16](Release-Notes-1.2.16)
+* [1.2.15](Release-Notes-1.2.15)
+* [1.2.14](Release-Notes-1.2.14)
+* [1.2.13](Release-Notes-1.2.13)
 
 ### Tar balls
 
