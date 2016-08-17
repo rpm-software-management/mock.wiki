@@ -49,7 +49,7 @@ By default, builds are done in `/var/lib/mock`, so be sure you have room. Starti
 * [bind_mount](Plugin/BindMount) - bind mountpoints inside the chroot
 * [ccache](Plugin/CCache) - compiler cache plugin
 * [chroot_scan](Plugin/ChrootScan) - allows you to retrieve build artifacts from buildroot (e.g. additional logs, coredumps)
-* [compress_logs](Plugin/CompressLogs - compress logs
+* [compress_logs](Plugin/CompressLogs) - compress logs
 * [lvm_root](Plugin/LvmRoot) - caching buildroots using LVM
 * [mount](Plugin/Mount) - allows you to mount directories into chroot
 * [package_stat](Plugin/PackageState) - dumps list of available and installed packages
