@@ -84,6 +84,18 @@ where <configname> is the name of a configuration from `/etc/mock/`, without the
 
 Note that you can track the progress of mock using the logs stored in `/var/lib/mock/<configfile>/result`
 
+## Mock inside Docker
+
+Since version 1.3.2 you can run mock inside of Docker. However you need to add SYS_ADMIN to docker container. I.e. run:
+```
+docker run --cap-add=SYS_ADMIN ...
+```
+
+:warning: Please note, that Mock inside of Docker skips unsharing of namespace, so it run in the same namespace as other program in the same container. You should not run any other application inside of that container. Mock print warning about this. You can suppress this warning, when you put in config
+```
+config_opts['docker_unshare_warning'] = False
+```
+
 ## Mock on EL 6 and EL 7: Yum, and DNF
 
 Starting with the Fedora 24 builds, Mock requires DNF to run properly. Since not all parts of DNF are available on EL 6 and EL 7, Mock cannot be run there with the default configuration.
