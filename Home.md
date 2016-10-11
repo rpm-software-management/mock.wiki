@@ -136,7 +136,7 @@ You should not alter `site-defaults.cfg` unless you want to change settings for 
 The order of reading and evaluating configuration files is:
 
 1. /etc/mock/site-defaults.cfg
-2. /etc/mock/<buildroot>.cfg
+2. /etc/mock/&lt;buildroot&gt;.cfg
 3. ~/.mock/user.cfg
 4. ~/.config/mock.cfg (since mock-1.2.15)
 
