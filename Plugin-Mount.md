@@ -24,7 +24,7 @@ from this. Default is SOURCES directory to support nosrc rpms:
 
     config_opts['exclude_from_homedir_cleanup'] = ['build/SOURCES']
 
-Paths arerelative to build user's homedir.
+Paths are relative to build user's homedir.
 
 So if you do something like this:
 
