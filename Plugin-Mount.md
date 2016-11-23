@@ -15,12 +15,12 @@ A real life example:
 
     config_opts['plugin_conf']['mount_opts']['dirs'].append(("server.example.com:/exports/data", "/mnt/data", "nfs", "rw,hard,intr,nosuid,nodev,noatime,tcp"))
 
-### /builddir/ cleanup
+### `/builddir/` cleanup
 
-The build user's homedir (`/builddir`)  is partially cleaned up even when --no-clean is
+**WARNING!** The build user's homedir (`/builddir`)  is partially cleaned up even when `--no-clean` is
 specified in order to prevent garbage from previous builds from altering
 successive builds. Mock can be configured to exclude certain files/directories
-from this. Default is SOURCES directory to support nosrc rpms:
+from this. Default is `SOURCES` directory to support nosrc rpms:
 
     config_opts['exclude_from_homedir_cleanup'] = ['build/SOURCES']
 
@@ -35,7 +35,7 @@ Then you SHOULD do:
     config_opts['exclude_from_homedir_cleanup'] = ['build/SOURCES', 'MyProject']
 
 otherwise your `~/MyProject` will be wiped out!
-Other option is to not mount it under /builddir, but somewhere else (/opt, /mnt...).
+Other option is to not mount it under `/builddir`, but somewhere else (`/opt`, `/mnt`...).
 
 
 
