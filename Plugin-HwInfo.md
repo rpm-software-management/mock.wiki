@@ -1,7 +1,7 @@
 This plugin allows prints your basic hardware information, which may help identify problems or reproduced the build.
 
 It print information about CPU, memory (including swap) and storage (only of volume where chroot will be stored).
-The information is stored in file hw_info.txt in results directory.
+The information is stored in file hw_info.log in results directory.
 
 ## Configuration
 
