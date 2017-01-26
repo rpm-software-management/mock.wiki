@@ -10,9 +10,9 @@ There are new features:
   This option was not added to rawhide chroots as there are broken dependencied very often.
   Additionaly option `best=1` is used for repos passed to mockchain using `-a` option.
 * new config for epel-7-aarch64 chroot
-* You can use new variable `hostname`: `    config_opts['hostname'] = 'my.own.hostname'`
-  This unconditionally calls sethostname(), however
-  variable `use_container_host_hostname` or `%_buildhost` macro can override this.
+* You can use new variable `hostname`: `config_opts['hostname'] = 'my.own.hostname'`
+  This unconditionally calls `sethostname()`, however
+  variable `use_container_host_hostname` or `%_buildhost` macro can override this (on F25+).
 * Use DNF on RHEL, when it is installed and configured [RHBZ#1405783](http://bugzilla.redhat.com/bugzilla/show_bug.cgi?id=1405783)
 * Temporary directories now use `tmp.mock.` prefix.
 * Temporary directories are now removed even when buildroot is not cleaned.
