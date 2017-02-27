@@ -12,6 +12,8 @@ In your config file insert the following lines:
     config_opts['scm_opts']['cvs_get'] = 'cvs -d /srv/cvs co SCM_BRN SCM_PKG'
     config_opts['scm_opts']['git_get'] = 'git clone --depth 1 SCM_BRN git://localhost/SCM_PKG.git SCM_PKG'
     config_opts['scm_opts']['svn_get'] = 'svn co file:///srv/svn/SCM_PKG/SCM_BRN SCM_PKG'
+    config_opts['scm_opts']['distgit_get'] = 'rpkg clone -a --branch SCM_BRN SCM_PKG SCM_PKG'
+    config_opts['scm_opts']['distgit_src_get'] = 'rpkg sources'
     config_opts['scm_opts']['spec'] = 'SCM_PKG.spec'
     config_opts['scm_opts']['ext_src_dir'] = '/dev/null'
     config_opts['scm_opts']['write_tar'] = True
@@ -44,6 +46,10 @@ When `exclude-vcs` is set to True, then `--exclude-vcs` option is passed to tar 
 ### ext_src_dir
 
 When your source (or patch) file does not exist in `/var/lib/mock/<chroot>/root/builddir/build/SOURCES/` directory then it is looked up in `ext_src_dir` and copy there.
+
+### dist-git
+
+Since version 1.3.4, there is support for [dist-git](https://github.com/release-engineering/dist-git). In fact it can support any DistSVN or DistCVS method. You just specify which command clone the repository (`distgit_get`) and which command retrieve sources (`distgit_src_get`). Mock-scm will then construct SRPM from those spec file and sources.
 
 ## Example
 
