@@ -1,6 +1,6 @@
 There are new features:
 
-* [scm plugin](Plugin-Scm) now supports DistGit (or DistSVN etc.) .
+* [scm plugin](Plugin-Scm) now supports [DistGit](https://github.com/release-engineering/dist-git/) (or DistSVN etc.) .
 * log files of [package_state plugin](Plugin-PackageState) got `.log` extension. I.e. `available_pkgs.log` and `installed_pkgs.log`.
 * Configuration files for Fedora 26 has been added.
 * Configuration files for Fedora 23 has been removed.
