@@ -4,7 +4,7 @@ Mock is a tool for building packages. It can build packages for different archit
 
 Mock also offers a multi-package tool, mockchain, that can build chains of packages that depend on each other.
 
-Mock is capable of building SRPMs  from source configuration management if the mock-scm package is present, then building the SRPM into RPMs. See --scm-enable in the documentation.
+Mock is capable of building SRPMs  from source configuration management if the `mock-scm` package is present, then building the SRPM into RPMs. See `--scm-enable` in the documentation.
 
 ## Status
 
