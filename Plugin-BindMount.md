@@ -33,3 +33,12 @@ Then you SHOULD do:
 
 otherwise your `~/MyProject` will be wiped out!
 Other option is to not mount it under `/builddir`, but somewhere else (`/opt`, `/mnt`...).
+
+***
+
+Set options from command line
+```
+mock '--plugin-option=bind_mount:dirs=[("/host/dir", "/mount/path/in/chroot/")]' --init
+```
+
+:warning: that you cannot use the trick with append() on command line.
