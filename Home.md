@@ -86,7 +86,7 @@ Now you can start mock with
 
     mock -r <configname> rebuild package-1.2-3.src.rpm
 
-where `<configname>` is the name of a configuration from `/etc/mock/`, without the `/etc/mock` path prefix and without the .cfg suffix.
+where `<configname>` is the name of a configuration file from `/etc/mock/`, without the `/etc/mock` path prefix and without the .cfg suffix.
 
 Note that you can track the progress of mock using the logs stored in `/var/lib/mock/<configfile>/result`
 
