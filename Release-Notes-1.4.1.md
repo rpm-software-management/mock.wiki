@@ -8,10 +8,10 @@ There are new features:
 There are some bugfixes:
 
 * Resultdir is now chowned to user who executed mock so they can delete the files.
-* Previously we declared that package state plugin is enabled by default, but the plugin was in fact disabled. It is now enabled by default (as stated in mock documentation) [RHBZ#1277187](https://bugzilla.redhat.com/show_bug.cgi?id=1277187).
-* Creating directories for mount points have been delayed after mount of tmpfs [#57](https://github.com/rpm-software-management/mock/issues/57)
+* Previously we declared that package state plugin is enabled by default, but the plugin was in fact disabled. It is now enabled by default (as stated in mock documentation) [[RHBZ#1277187](https://bugzilla.redhat.com/show_bug.cgi?id=1277187)].
+* Creating directories for mount points have been delayed after mount of tmpfs [[#57](https://github.com/rpm-software-management/mock/issues/57)]
 * Exit code of machinectl is now ignored as machinectl set non-zero code even for non-fatal errors. Errors which are quite often not relevant nor important for mock.
-* hw_info plugin does not crash when output contains non-ASCII characters [#68](https://github.com/rpm-software-management/mock/issues/68)
+* hw_info plugin does not crash when output contains non-ASCII characters [[#68](https://github.com/rpm-software-management/mock/issues/68)]
 
 Notes:
 * This version has not been released for EL6. If you are using EL6 and you want to use latest Mock, please upgrade you infrastructure to EL7.
@@ -19,7 +19,7 @@ Notes:
 * Configs for aarch64 and ppc64le now use different GPG key as those architectures has been moved from Secondary to Primary.
 * Epel5 config points now to Vault.centos.org. Note that EL5 has been EOLed. We will keep epel-5 config for some time. But any issue with building for epel-5 target will not be fixed.
 
-= Bootstrap chroot =
+## Bootstrap chroot
 
 Mock is calling `dnf --installroot` to install packages for target architecture into target directory. This works. Mostly. The only problem that use host DNF and rpm to install packages. But this can cause problem when new RPM feature is introduces. Like Soft dependencies or Rich dependencies. When you have EL6 host and try to install Fedora rawhide package with Rich dependency then rpm will fail and you cannot do anything about it. You can upgrade your build machine to Fedora rawhide, but that is often not possible when it is part of critical infrastructure.
 
