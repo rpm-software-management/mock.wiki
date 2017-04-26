@@ -2,7 +2,7 @@ There are new features:
 
 * Mock previously used chroot technology. Few past releases Mock offered systemd-nspawn which is modern container technology for better isolation. This release use systemd-nspawn as default. If you want to preserve previous behaviour you can use `--old-chroot` option.
 * Mock now uses bootstrap chroot to install target chroot. This is big change and see special paragraph at the bottom of this release notes.
-* Chroot now contains `/dev/hwrng` and `/dev/prandom` when they exists in host [#33](https://github.com/rpm-software-management/mock/issues/33)
+* Chroot now contains `/dev/hwrng` and `/dev/prandom` when they exists in host [[#33](https://github.com/rpm-software-management/mock/issues/33)]
 * We added %distro_section macro to Mageia configs
 
 There are some bugfixes:
