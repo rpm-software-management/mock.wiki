@@ -41,4 +41,4 @@ Set options from command line
 mock '--plugin-option=bind_mount:dirs=[("/host/dir", "/mount/path/in/chroot/")]' --init
 ```
 
-:warning: that you cannot use the trick with append() on command line.
+:warning: Note that command line arguments override configs (not append them).
