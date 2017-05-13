@@ -46,9 +46,9 @@ All users that are to use mock must be added to the *mock* group.
 
 :warning: _Mock is running some parts of code under root privileges. There are known ways how to get root access once user is in mock group (and once he is able to run mock). This is possible when user abuse the mock configuration options. Please do not add anyone who is not trustworthy to the mock group!_
 
-Configuration files are in `/etc/mock`.  Mock versions 0.8.0 and higher cache the downloaded rpm packages (via the yum_cache plugin), which speeds up subsequent builds by a considerable margin. Nevertheless, you may wish to change the default configuration to point to local repositories to speed up builds.
+Configuration files are in `/etc/mock`.  Mock versions 0.8.0 and higher cache the downloaded rpm packages (via the `yum_cache` plugin), which speeds up subsequent builds by a considerable margin. Nevertheless, you may wish to change the default configuration to point to local repositories to speed up builds (see [note below](#using-file-urls-in-configs)).
 
-By default, builds are done in `/var/lib/mock`, so be sure you have room. Starting with mock 0.8.0 and higher, you can change this via the 'basedir' config option.
+By default, builds are done in `/var/lib/mock`, so be sure you have room. Starting with mock 0.8.0 and higher, you can change this via the `basedir` config option.
 
 ## Plugins
 
@@ -60,40 +60,45 @@ By default, builds are done in `/var/lib/mock`, so be sure you have room. Starti
 * [lvm_root](Plugin-LvmRoot) - caching buildroots using LVM
 * [mount](Plugin-Mount) - allows you to mount directories into chroot
 * [package_state](Plugin-PackageState) - dumps list of available and installed packages
-* [pm_request](Plugin-PMRequest) - Executes package manager commands requested by processes runninng in the chroot.
-* [root_cache](Plugin-RootCache) - cache buildroots (as tar file).
-* [scm](Plugin-Scm) - SCM integration module - builds directly from Git or Svn.
-* [selinux](Plugin-SELinux) - on SELinux enabled box, this plugin will pretend, that SELinux is disabled in build environment.
-* [sign](Plugin-Sign) - call command on the produced rpm.
+* [pm_request](Plugin-PMRequest) - executes package manager commands requested by processes runninng in the chroot
+* [root_cache](Plugin-RootCache) - cache buildroots (as tar file)
+* [scm](Plugin-Scm) - SCM integration module - builds directly from Git or Svn
+* [selinux](Plugin-SELinux) - on SELinux enabled box, this plugin will pretend, that SELinux is disabled in build environment
+* [sign](Plugin-Sign) - call command on the produced rpm
 * [tmpfs](Plugin-Tmpfs) - mount buildroot directory as tmpfs
-* [yum_cache](Plugin-YumCache) - mount `/var/cache/yum` of your machine to chroot
+* [yum_cache](Plugin-YumCache) - mount `/var/cache/yum` of your host machine to chroot
 
-Plugins can be enabled on command line e.g `--enable-plugin=chroot_scan`. And you can set plugin options using e.g. `--plugin-option=root_cache:age_check=False`
+Plugins can be enabled on command line e.g `--enable-plugin=chroot_scan`. And you can set plugin options using e.g. `'--plugin-option=root_cache:age_check=False'`
+
+Every plugin has a corresponding wiki-page with docs.
+
 ## Nosync
 
-One of the reasons why mock has always been quite slow is because installing a lot of packages generates heavy IO load. But the main bottleneck regarding IO is not unpacking files from packages to disk but writing Yum DB entries. Yum DB access (used by both yum and dnf) generates a lot of `fsync`(2) calls. Those don't really make sense in mock because people generally don't try to recover mock buildroots after hardware failure. We discovered that getting rid of fsync improves the package installation speed by almost a factor of 4. Mikolaj Izdebski developed small C library 'nosync' that is LD_PRELOADed and replaces fsync family of calls with (almost) empty implementations. I added support for it in mock.
+One of the reasons why mock has always been quite slow is because installing a lot of packages generates heavy IO load. But the main bottleneck regarding IO is not unpacking files from packages to disk but writing Yum DB entries. Yum DB access (used by both yum and dnf) generates a lot of `fsync`(2) calls. Those don't really make sense in mock because people generally don't try to recover mock buildroots after hardware failure. We discovered that getting rid of `fsync` improves the package installation speed by almost a factor of 4. Mikolaj Izdebski developed small C library `nosync` that is `LD_PRELOAD`ed and replaces `fsync` family of calls with (almost) empty implementations. I added support for it in mock.
 How to activate it?
-You need to install `nosync` package (available in rawhide) and for multilib systems (x86_64) you need version for both architectures. Then it can be enabled in mock by setting
-
-    config_opts['nosync'] = True
+You need to install `nosync` package (available in rawhide) and for multilib systems (`x86_64`) you need version for both architectures. Then it can be enabled in mock by setting
+```
+config_opts['nosync'] = True
+```
 
 It is requires those extra steps to set up but it really pays off quickly.
 
 ## Using Mock outside your git sandbox
 
-Create your SRPM using `rpmbuild -bs`. Then change to the directory where your srpm was created.
+Create your SRPM using `rpmbuild -bs`. Then change to the directory where your SRPM was created.
 
 Now you can start mock with
+```
+mock -r <configname> rebuild package-1.2-3.src.rpm
+```
 
-    mock -r <configname> rebuild package-1.2-3.src.rpm
-
-where `<configname>` is the name of a configuration file from `/etc/mock/`, without the `/etc/mock` path prefix and without the .cfg suffix.
+where `<configname>` is the name of a configuration file from `/etc/mock/`, without the `/etc/mock` path prefix and without the `.cfg` suffix.
 
 Note that you can track the progress of mock using the logs stored in `/var/lib/mock/<configfile>/result`
 
 ## Mock inside Docker
 
-Since version 1.3.2 you can run mock inside of Docker. However you need to add SYS_ADMIN to docker container. I.e. run:
+Since version 1.3.2 you can run mock inside of Docker. However you need to add `SYS_ADMIN` to docker container. I.e. run:
 ```
 docker run --cap-add=SYS_ADMIN ...
 ```
@@ -111,8 +116,9 @@ There are however two workarounds available:
 
 * For one time runs it is possible to pass `--yum` as an option on the command line.
 * To make yum the default package manager, a change in `/etc/mock/site-defaults.cfg` or inside of any `/etc/mock/*.cfg` file is necessary:
-
-    config_opts['package_manager'] = 'yum'
+```
+config_opts['package_manager'] = 'yum'
+```
 
 For more information, please see the [blog entry by Miroslav Suchý](http://miroslav.suchy.cz/blog/archives/2015/05/20/why_mock_does_not_work_on_el_6_and_el7_and_how_to_fix_it/index.html).
 
@@ -144,14 +150,14 @@ You should not alter `site-defaults.cfg` unless you want to change settings for 
 
 The order of reading and evaluating configuration files is:
 
-1. /etc/mock/site-defaults.cfg
-2. /etc/mock/&lt;buildroot&gt;.cfg
-3. ~/.mock/user.cfg
-4. ~/.config/mock.cfg (since mock-1.2.15)
+1. `/etc/mock/site-defaults.cfg`
+1. `/etc/mock/<buildroot>.cfg`
+1. `~/.mock/user.cfg`
+1. `~/.config/mock.cfg` (since `mock-1.2.15`)
 
-### Using file:// URLs in configs
+### Using `file://` URLs in configs
 
-Since version [1.4.1](Release-Notes-1.4.1) you cannot use `file://` in baseurl in Mock config's. If you want to use your local repo, you have to make it available inside of chroot using [bind_mount plugin](Plugin-BindMount).
+Since version [1.4.1](Release-Notes-1.4.1) you cannot use `file://` in `baseurl` in Mock config's. If you want to use your local repo, you have to make it available inside of chroot using [`bind_mount` plugin](Plugin-BindMount).
 
 ## See Also
 
