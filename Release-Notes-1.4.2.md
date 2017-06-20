@@ -4,6 +4,7 @@ There are new features:
 * There is initial support for Fedora Modularity. You can add to config:
 
     config_opts['module_enable'] = ['list', 'of', 'modules']
+
     config_opts['module_install'] = ['module1/profile', 'module2/profile']
 
 This will call `dnf module enable list of modules` and `dnf module install module1/profile module2/profile` during the init phase.
