@@ -7,7 +7,7 @@ There are new features:
 
     config_opts['module_install'] = ['module1/profile', 'module2/profile']
 
-This will call `dnf module enable list of modules` and `dnf module install module1/profile module2/profile` during the init phase.
+This will call `dnf module enable list of modules` and `dnf module install module1/profile module2/profile` during the init phase. EDIT: If you want to use this feature you have to have experimental DNF, it can be obtained from this [Copr project](https://copr.fedorainfracloud.org/coprs/mhatina/DNF-Modules/).
 
 There are some bugfixes:
 
