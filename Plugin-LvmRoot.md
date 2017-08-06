@@ -90,5 +90,6 @@ filesystem name that will be used for the volume. It will use
 `config_opts['plugin_conf']['lvm_root_opts']['mount_opts']` - will
 be passed to `-o` option of mount when mounting the volume. Default is empty.
 
+`config_opts['plugin_conf']['lvm_root_opts']['mount_opts']` - Let user configure mock to wait more patiently for LVM initialization. `lvs' call can be quite expensive, especially when there are hundreds of volumes and multiple parallel mocks waiting for common LVM initialization to complete. (Added in version 1.4.3)
 
 Note: You can not combine Tmpfs plugin and Lvm_root plugin, because it is not possible to mount Logical Volume as tmpfs.
