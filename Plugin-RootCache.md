@@ -24,7 +24,7 @@ This plugin is enabled by default and has the following values built-in:
 
 **WARNING:** You should disable `root_cache` plugin when using `lvm_root` plugin - having two caches with the same contents would just slow you down.
 
-If you have enough disk storage you can speed-up it a bit by disabling archiving of cache:
+**NOTE:** If you have enough disk storage you can speed-up it a bit by disabling archiving of cache:
 
     config_opts['plugin_conf']['root_cache_opts']['compress_program'] = ""
     config_opts['plugin_conf']['root_cache_opts']['extension'] = ""
