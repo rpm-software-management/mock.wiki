@@ -24,3 +24,5 @@ Following contributors contributed to this release:
 * Matej Kudera
 * Michael Simacek
 * Ville Skyttä
+
+P.S. I did not skip 1.4.5. I just find a serious bug in requirement just after the release. So I made two releases in one day. :) This is united release notes.
