@@ -37,7 +37,7 @@ Tar balls can be found at: https://fedorahosted.org/releases/m/o/mock/
 
 ## Download
 
-If you want to contribute to code, please checkout https://github.com/rpm-software-management/mock for more informations.
+If you want to contribute to the code, please checkout https://github.com/rpm-software-management/mock for more information.
 
 Otherwise just run 
 
@@ -49,7 +49,7 @@ All users that are to use mock must be added to the *mock* group.
 
     usermod -a -G mock [User name]
 
-:warning: _Mock is running some parts of code under root privileges. There are known ways how to get root access once user is in mock group (and once he is able to run mock). This is possible when user abuse the mock configuration options. Please do not add anyone who is not trustworthy to the mock group!_
+:warning: _Mock runs some parts of its code with root privileges. There are known ways to get root access once a user is in the mock group (and once he is able to run mock). This is possible when a user abuses the mock configuration options. Please do not add anyone who is not trustworthy to the mock group!_
 
 Configuration files are in `/etc/mock`.  Mock versions 0.8.0 and higher cache the downloaded rpm packages (via the `yum_cache` plugin), which speeds up subsequent builds by a considerable margin. Nevertheless, you may wish to change the default configuration to point to local repositories to speed up builds (see [note below](#using-file-urls-in-configs)).
 
@@ -75,18 +75,18 @@ By default, builds are done in `/var/lib/mock`, so be sure you have room. Starti
 
 Plugins can be enabled on command line e.g `--enable-plugin=chroot_scan`. And you can set plugin options using e.g. `'--plugin-option=root_cache:age_check=False'`
 
-Every plugin has a corresponding wiki-page with docs.
+Every plugin has a corresponding wiki page with docs.
 
 ## Nosync
 
-One of the reasons why mock has always been quite slow is because installing a lot of packages generates heavy IO load. But the main bottleneck regarding IO is not unpacking files from packages to disk but writing Yum DB entries. Yum DB access (used by both yum and dnf) generates a lot of `fsync`(2) calls. Those don't really make sense in mock because people generally don't try to recover mock buildroots after hardware failure. We discovered that getting rid of `fsync` improves the package installation speed by almost a factor of 4. Mikolaj Izdebski developed small C library `nosync` that is `LD_PRELOAD`ed and replaces `fsync` family of calls with (almost) empty implementations. I added support for it in mock.
+One of the reasons why mock has always been quite slow is because installing a lot of packages generates a heavy IO load. But the main bottleneck regarding IO is not unpacking files from packages to disk but writing Yum DB entries. Yum DB access (used by both yum and dnf) generates a lot of `fsync`(2) calls. Those don't really make sense in mock because people generally don't try to recover mock buildroots after hardware failure. We discovered that getting rid of `fsync` improves the package installation speed by almost a factor of 4. Mikolaj Izdebski developed a small C library, `nosync`, that is `LD_PRELOAD`ed and replaces the `fsync` family of calls with (almost) empty implementations. I added support for it in mock.
 How to activate it?
-You need to install `nosync` package (available in rawhide) and for multilib systems (`x86_64`) you need version for both architectures. Then it can be enabled in mock by setting
+You need to install the `nosync` package (available in rawhide) and for multilib systems (`x86_64`) you need versions for both architectures. Then it can be enabled in mock by setting
 ```
 config_opts['nosync'] = True
 ```
 
-It is requires those extra steps to set up but it really pays off quickly.
+It does require those extra steps to set up but it really pays off quickly.
 
 ## Using Mock outside your git sandbox
 
