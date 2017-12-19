@@ -33,7 +33,7 @@ Mock is currently being used for all Fedora builds. It is called by [Koji](https
 
 ### Tar balls
 
-Tar balls can be found at: https://fedorahosted.org/releases/m/o/mock/
+Tar balls can be found at: https://github.com/rpm-software-management/mock/releases
 
 ## Download
 
