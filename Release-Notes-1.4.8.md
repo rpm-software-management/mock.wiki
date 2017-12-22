@@ -68,10 +68,5 @@ Bugfixes:
 
 Following contributors contributed to this release:
 
-* Andreas Thienemann
-* Dan Horák
-* Jan Pokorný
-* Mark D Horn
-* Michal Sekletar
-* Neal Gompa
-* Ricardo Arguello
+* Matt Wheeler
+* Matthew Stoltenberg
