@@ -15,7 +15,7 @@ which will set:
     config_opts['system_yum_command'] = '/usr/bin/yum'
 ```
 
-or for list:
+or for a list:
 
 ```
     mock --config-opts extra_chroot_dirs=/mnt/b --config-opts extra_chroot_dirs=/mnt/a
@@ -27,7 +27,7 @@ which will set
     config_opts['extra_chroot_dirs'] = ['/mnt/b', '/mnt/a']
 ```
 
-or list with single item:
+or list with a single item:
 
 ```
     mock --config-opts extra_chroot_dirs=/mnt/b --config-opts extra_chroot_dirs=
@@ -46,7 +46,7 @@ It can detect boolean:
     config_opts['nosync'] = False
 ```
 
-Specialized option has priority. Therefore:
+A specialized option has priority. Therefore:
 
 ```
     mock --config-opts rpmbuild_networking=False --enable-network --debug-config |grep rpmbuild_networking
@@ -59,12 +59,12 @@ It is unable to set complicated variables. Like config_opts['plugin_conf']['pack
 
 Bugfixes:
 * orphanskill now emits SIGKILL when SIGTERM is not enough [RHBZ#1495214](https://bugzilla.redhat.com/show_bug.cgi?id=1495214)
-* when mock tryies to force umount, it will try umount recursively
+* when mock tries to force umount, it will try umount recursively
 * do not change to directory if nspawn is used [GH#108](https://github.com/rpm-software-management/mock/issues/108)
-* when creating yum/dnf.conf, mock now copy timestamp from host [RHBZ#1293910](https://bugzilla.redhat.com/show_bug.cgi?id=1293910)
+* when creating yum/dnf.conf, mock now copy timestamp from the host [RHBZ#1293910](https://bugzilla.redhat.com/show_bug.cgi?id=1293910)
 * We now mount /proc and /sys in chroot before executing any package manager command (outside of chroot)[RHBZ#1467299](https://bugzilla.redhat.com/show_bug.cgi?id=1467299)
 * Dependencies of mock-scm (git, cvs, tar, subversion) are now soft dependencies (Recommends) [RHBZ#1515989](https://bugzilla.redhat.com/show_bug.cgi?id=1515989)
-* Previously job control in `mock shell` does not work. [RHBZ#1468837](https://bugzilla.redhat.com/show_bug.cgi?id=1468837). This was glibc bug and it is resolved in rawhide now.
+* Previously job control in `mock shell` does not work. [RHBZ#1468837](https://bugzilla.redhat.com/show_bug.cgi?id=1468837). This was a glibc bug and it is resolved in rawhide now.
 
 Following contributors contributed to this release:
 
