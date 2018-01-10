@@ -171,4 +171,5 @@ Since version [1.4.1](Release-Notes-1.4.1) you cannot use `file://` in `baseurl`
 * [Mock Setup Using Local Mirror](https://fedoraproject.org/wiki/Docs/Drafts/MockSetupUsingLocalMirror)  Setting up a local mirror using Mock.
 * [Legacy/Mock](https://fedoraproject.org/wiki/Archive:Legacy/Mock?rd=Legacy/Mock)  has some useful tips for building packages in mock for older Fedora and Red Hat Linux releases.
 * [Increase Mock performance](http://miroslav.suchy.cz/blog/archives/2015/05/28/increase_mock_performance_-_build_packages_in_memory/index.html).
+* [RPM Packaging Guide](https://rpm-packaging-guide.github.io/)
 
