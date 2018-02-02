@@ -1,0 +1,28 @@
+When you develop new plugin, you can register you hook with:
+
+    plugins.add_hook("HOOK_NAME", self.your_method)
+
+Where `HOOK_NAME` is one of:
+
+* clean
+* earlyprebuild - This is called during very early stage of building RPM or SRPM. It is called even before SRPM is rebuild or build dependencies have been installed.
+* initfailed
+* list_snapshots
+* make_snapshot
+* mount_root - This hook is inteded for plugins which mount the chroot directory. This is called just before 'preinit' when only chroot directory exists. Result directory does not exist yet.
+* postbuild - This hoos is called just after RPM or SRPM have been build (with or without success).
+* postchroot - This hook is called just after exiting from command in `mock chroot` command. This action is currently being used by `root_cache` plugin.
+* postclean - This hook is called when content of the chroot has been deleted. It is called after `umount_root`.  E.g., `lvm_root` use this to delete the LVM volume.
+* postinit - Chroot have been initialized and it is ready for installing SRPM dependencies. E.g., root_cache plugin now pack the chroot and put it in a cache. This action is currently being used by `bind_mount`, `lvm_root`, `mount`, `root_cache` plugins.
+* postshell - This hook is called just after exiting from shell in `mock shell` command. This action is currently being used by `root_cache` plugin.
+* postumount - This hook is called when everything in chroot finished or has been killed. All inner mounts have been umounted. E.g., tmpfs plugin use this to umount tmpfs chroot. This action is currently being used by `lvm_root`, `tmpfs` plugins.
+* postyum - This hook is called after any packager manager action is executed. This is e.g., used by `package_state` plugin to list all available packages. This action is currently being used by `package_state`, `root_cache`, `selinux`, `yum_cache` plugins.
+* prebuild - This hook is called after BuildRequires have been installed, but before RPM is build. This is not called for SRPM rebuilds.
+* prechroot - This hook is called just before executing command when `mock chroot` command have been used. This action is currently being used by `root_cache` plugin.
+* preinit - Only chroot and result_dir directories exist. There may be no other content. No binary. Not even base directories. Root_cache plugin use this hook to populate content of chroot_from cache. HW_info gather information about hardware and store it in result_dir. This action is currently being used by `ccache`, `hw_info`, `root_cache`, `yum_cache` plugins.
+* preshell - This hook is called just before givin prompt to user when `mock shell` command have been used. This action is currently being used by `pm_request`, `root_cache` plugins.
+* preyum - This hook is called before any packager manager action is executed. This is e.g., used by `root_cache` plugin when `--cache-alterations` option is used. This action is currently being used by `root_cache`, `selinux`, `yum_cache`.
+* remove_snapshot
+* rollback_to
+* scrub
+
