@@ -1,5 +1,10 @@
 Released on 2018-02-12.
 
+Note:
+
+In this release, there are several fixes to bootstrap feature. This is especially important for users who run Mock on EL7. Rich dependencies are now allowed in Fedora and maintainers are starting to use them. So sooner or later, you will be unable to build packages for Fedoras on EL7 host. Unless you start using bootstrap feature (`--bootstrap-chroot`), which is still by default off.
+
+
 Features:
 * Stdout and stderr in build.log has been split. All stderr output lines are prefixed by `BUILDSTDERR:`
 * There is a new config option `opstimeout`:
