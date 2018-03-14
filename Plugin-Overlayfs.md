@@ -11,7 +11,7 @@ It is recommended to disable root_cache plugin, when overlayfs plugin is enabled
 
 Base directory sets directory, where places all it's data (snapshots etc.) are placed. Multiple configurations can share base directory (every configuration will have it's own directory there).
 
-    config_opts['plugin_conf']['overlayfs_opts']['base_dir'] = /some/directory
+    config_opts['plugin_conf']['overlayfs_opts']['base_dir'] = "/some/directory"
 
 
 Enabling touch_rpmd option causes plugin to implicitly "touch" rpm database files after each mount overcoming issue with rpm/mock, caused by limitations of overlayfs. Option may be usefull only when running yum/rpm directly. However it is not necessary when using package-manager related mock commands (e.g. mock --install). For more details see section: Limitations of overlayfs (lower).
@@ -53,7 +53,7 @@ You can also see more examples of snapshot commands usage in [LVM plugin wiki pa
 ## Todo
 It is currently not possible to explicitly mount root and keep it mounted using:
 
-    mock --mount # does no work
+    mock --mount # does not work
 
 ## Shortly about overlayfs filesystem
 Overlayfs is pseudo-filesystem in kernel, which allows to place multiple directories on each other (as overlays) and combine them to single filesystem. Upper directory and lower directorie(s) are supplied to mount command as the options. Files from lower files are visible, but all writes happen in upper layer. Deleted files are represented by special files. For more details see [filesystem's documentation (https://www.kernel.org/doc/Documentation/filesystems/overlayfs.txt) This plugin uses overlayfs to implement snapshots.
