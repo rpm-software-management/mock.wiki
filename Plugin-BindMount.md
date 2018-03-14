@@ -42,3 +42,5 @@ mock '--plugin-option=bind_mount:dirs=[("/host/dir", "/mount/path/in/chroot/")]'
 ```
 
 :warning: Note that command line arguments override configs (not append them).
+
+:notebook: Since version  mock-1.4.10 and older you can bind mount even single files.
