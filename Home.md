@@ -66,6 +66,7 @@ By default, builds are done in `/var/lib/mock`, so be sure you have room. Starti
 * [hw_info](Plugin-HwInfo) - prints HW information of builder
 * [lvm_root](Plugin-LvmRoot) - caching buildroots using LVM
 * [mount](Plugin-Mount) - allows you to mount directories into chroot
+* [overlafs](Plugin-Overlayfs) - plugin implementing snapshot functionality (similary to lvm_root)
 * [package_state](Plugin-PackageState) - dumps list of available and installed packages
 * [pm_request](Plugin-PMRequest) - executes package manager commands requested by processes runninng in the chroot
 * [root_cache](Plugin-RootCache) - cache buildroots (as tar file)
