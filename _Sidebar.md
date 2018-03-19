@@ -1,7 +1,7 @@
   
 - [[Home]]
 - [FAQs](FAQ)
-- [Plugins](Home#Plugins)
+- [Plugins](#plugins)
 - [Developers](https://github.com/rpm-software-management/mock)
 - [Nightlies](https://copr.fedorainfracloud.org/coprs/g/mock/mock/)
 
