@@ -53,7 +53,7 @@ All users that are to use mock must be added to the *mock* group.
 
 :warning: _Mock runs some parts of its code with root privileges. There are known ways to get root access once a user is in the mock group (and once he is able to run mock). This is possible when a user abuses the mock configuration options. Please do not add anyone who is not trustworthy to the mock group!_
 
-:notebook:  To take this change effect you have to either log out and log in or run command `newgrp`.
+:notebook:  To take this change effect you have to either log out and log in or run command `newgrp -`
 
 Configuration files are in `/etc/mock`.  Mock versions 0.8.0 and higher cache the downloaded rpm packages (via the `yum_cache` plugin), which speeds up subsequent builds by a considerable margin. Nevertheless, you may wish to change the default configuration to point to local repositories to speed up builds (see [note below](#using-file-urls-in-configs)).
 
