@@ -131,7 +131,7 @@ Starting with the Fedora 24 builds, Mock requires DNF to run properly. Since not
 
 There are however two workarounds available:
 
-* For one time runs it is possible to pass `--yum` as an option on the command line.
+* For individual runs it is possible to pass `--yum` as an option on the command line.
 * To make yum the default package manager, a change in `/etc/mock/site-defaults.cfg` or inside of any `/etc/mock/*.cfg` file is necessary:
 ```
 config_opts['package_manager'] = 'yum'
