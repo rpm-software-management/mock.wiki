@@ -71,7 +71,7 @@ By default, builds are done in `/var/lib/mock`, so be sure you have room. Starti
 * [mount](Plugin-Mount) - allows you to mount directories into chroot
 * [overlayfs](Plugin-Overlayfs) - plugin implementing snapshot functionality (similary to lvm_root)
 * [package_state](Plugin-PackageState) - dumps list of available and installed packages
-* [pm_request](Plugin-PMRequest) - executes package manager commands requested by processes runninng in the chroot
+* [pm_request](Plugin-PMRequest) - executes package manager commands requested by processes running in the chroot
 * [root_cache](Plugin-RootCache) - cache buildroots (as tar file)
 * [scm](Plugin-Scm) - SCM integration module - builds directly from Git or Svn
 * [selinux](Plugin-SELinux) - on SELinux enabled box, this plugin will pretend, that SELinux is disabled in build environment
@@ -106,7 +106,7 @@ Create your SRPM using `rpmbuild -bs`. Then change to the directory where your S
 
 Now you can start mock with
 ```
-mock -r <configname> rebuild package-1.2-3.src.rpm
+mock -r <configname> --rebuild package-1.2-3.src.rpm
 ```
 
 where `<configname>` is the name of a configuration file from `/etc/mock/`, without the `/etc/mock` path prefix and without the `.cfg` suffix.
