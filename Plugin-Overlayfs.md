@@ -50,11 +50,6 @@ alternatively, you can remove everything from current configuration:
 You can also see more examples of snapshot commands usage in [LVM plugin wiki page](https://github.com/rpm-software-management/mock/wiki/Plugin-LvmRoot)
 ( Difference is, that LVM plugin keeps root mounted, while overlayfs not. )
 
-## Todo
-It is currently not possible to explicitly mount root and keep it mounted using:
-
-    mock --mount # does not work
-
 ## Shortly about overlayfs filesystem
 Overlayfs is pseudo-filesystem in a kernel, which allows to place multiple directories on each other (as overlays) and combine them to a single filesystem. Upper directory and lower directory(ies) are supplied to mount command as the options. Files from lower files are visible, but all writes happen in a upper layer. Deleted files are represented by special files. For more details see [filesystem's documentation](https://www.kernel.org/doc/Documentation/filesystems/overlayfs.txt) This plugin uses overlayfs to implement snapshots.
 
