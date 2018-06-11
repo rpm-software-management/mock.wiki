@@ -1,7 +1,7 @@
 Released on 2018-06-XX.
 
 Features:
-- Previously you was able to only build for compatible architectures. I.e. you can built `i386` packagge on `x86_64` architecture. When you tried to build for incompatible architecture, you get this error:
+- Previously you were able to only build for compatible architectures. I.e., you can build `i386` package on `x86_64` architecture. When you tried to build for incompatible architecture, you get this error:
 
 ```
 $ mock -r fedora-28-ppc64le shell
@@ -24,7 +24,7 @@ and you get the prompt in PPC64LE Fedora. You can do this for any architecture s
 # config_opts['tar'] = "gnutar"
 ```
 
-Be aware that if you created cache using gnutar then you cannot extract it using bsdtar. Therefore when changing this option you have to scrub all caches.
+Be aware that if you created a cache using gnutar then you cannot extract it using bsdtar. Therefore when changing this option, you have to scrub all caches.
 
 
 - There is a new config option:
@@ -34,7 +34,7 @@ Be aware that if you created cache using gnutar then you cannot extract it using
 # config_opts['chrootuser'] = 'mockbuild'
 ```
 
-This can be changed to different value. E.g., 'root'. But be aware that any other value than 'mockbuild' is not tested by upstream.
+This can be changed to different value. E.g., 'root'. However, be aware that any other value than 'mockbuild' is not tested by upstream.
 
 - There is initial support for MicroDnf [GH#76](https://github.com/rpm-software-management/mock/issues/76) Be aware the due MicroDNF is missing `--installroot` option, the buildroot and build dependencies are still installed by DNF. These are new options related to MicroDNF:
 
@@ -49,7 +49,7 @@ This can be changed to different value. E.g., 'root'. But be aware that any othe
 config_opts['package_manager'] = 'microdnf'
 ```
 
-- There is new option `--spec`, which you can use to build an SRPM.
+- There is a new option `--spec`, which you can use to build an SRPM.
 
 ```
 # dnf download --source foo
@@ -62,7 +62,7 @@ config_opts['package_manager'] = 'microdnf'
 
 
 Bugfixes:
-- The file `/etc/resolv.conf` is now empty when networking is disabled. (RHBZ#1514028)(https://bugzilla.redhat.com/show_bug.cgi?id=1514028) This reduce timeout when code tries connect to network. Note that option `config_opts['use_host_resolv']` changed from True to False as networking is disabled by default too. Note that `--enable-network` automatically set `config_opts['use_host_resolv']` to True now.
+- The file `/etc/resolv.conf` is now empty when networking is disabled. (RHBZ#1514028)(https://bugzilla.redhat.com/show_bug.cgi?id=1514028) This reduces timeout when code tries to connect to a network. Note that option `config_opts['use_host_resolv']` changed from True to False as networking is disabled by default too. Note that `--enable-network` automatically set `config_opts['use_host_resolv']` to True now.
 
 Following contributors contributed to this release:
 
