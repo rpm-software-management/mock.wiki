@@ -1,6 +1,7 @@
 Released on 2018-06-XX.
 
-Features:
+## Features:
+
 - Previously you were able to only build for compatible architectures. I.e., you can build `i386` package on `x86_64` architecture. When you tried to build for incompatible architecture, you get this error:
 
 ```
@@ -64,7 +65,8 @@ Right now, Mock does not ship any config which use this package manager.
 ```
 
 
-Bugfixes:
+## Bugfixes:
+
 - The file `/etc/resolv.conf` is now empty when networking is disabled. [RHBZ#1514028](https://bugzilla.redhat.com/show_bug.cgi?id=1514028) This reduces timeout when code tries to connect to a network. Note that option `config_opts['use_host_resolv']` changed from True to False as networking is disabled by default too. Note that `--enable-network` automatically set `config_opts['use_host_resolv']` to True now.
 
 Following contributors contributed to this release:
