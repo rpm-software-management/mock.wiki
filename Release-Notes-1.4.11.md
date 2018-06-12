@@ -1,4 +1,4 @@
-Released on 2018-06-XX.
+Released on 2018-06-12.
 
 ## Features:
 
