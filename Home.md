@@ -146,7 +146,7 @@ See separate page: [FAQ](FAQ)
 
 ## Exit codes
 
-Mock have various exist codes to signalize problem in build. See https://github.com/rpm-software-management/mock/blob/901ef0a36b7c3b50ef5839b8ae86e05502e81ba2/mock/py/mockbuild/exception.py#L26
+Mock have various exist codes to signalize problem in build. See https://github.com/rpm-software-management/mock/blob/master/mock/py/mockbuild/exception.py#L26
 
 ## Problems
 
