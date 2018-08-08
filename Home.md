@@ -88,6 +88,7 @@ Every plugin has a corresponding wiki page with docs.
 
 ## Features
 
+* [bootstrap](Feature-bootstrap) - bootstrapping chroot. I.e., when building F28 on RHEL7, then first install very minimal bootstrap chroot with DNF and rpm from F28 and then use F28's rpm to install final F28 chroot.
 * [forcearch](Feature-forcearch) - build for foreign architecture using emulated virtualization.
 * [nosync](Feature-nosync) - speed up build by making `fsync`(2) no-op.
 
