@@ -117,20 +117,6 @@ docker run --cap-add=SYS_ADMIN ...
 config_opts['docker_unshare_warning'] = False
 ```
 
-## Mock on EL 6 and EL 7: Yum, and DNF
-
-Starting with the Fedora 24 builds, Mock requires DNF to run properly. Since not all parts of DNF are available on EL 6 and EL 7, Mock cannot be run there with the default configuration.
-
-There are however two workarounds available:
-
-* For individual runs it is possible to pass `--yum` as an option on the command line.
-* To make yum the default package manager, a change in `/etc/mock/site-defaults.cfg` or inside of any `/etc/mock/*.cfg` file is necessary:
-```
-config_opts['package_manager'] = 'yum'
-```
-
-For more information, please see the [blog entry by Miroslav Suchý](http://miroslav.suchy.cz/blog/archives/2015/05/20/why_mock_does_not_work_on_el_6_and_el7_and_how_to_fix_it/index.html).
-
 ## FAQ
 
 See separate page: [FAQ](FAQ)
