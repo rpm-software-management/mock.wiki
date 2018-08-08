@@ -15,3 +15,5 @@ $ mock -r fedora-28-ppc64le --forcearch ppc64le shell
 ```
 
 and you get the prompt in PPC64LE Fedora. You can do this for any architecture supported by QEMU. Note: Do not confuse `--forcearch` and `--arch` which are very different options.
+
+This has been added in Mock 1.4.11.
