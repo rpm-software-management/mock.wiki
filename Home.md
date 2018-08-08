@@ -11,16 +11,16 @@ Mock is capable of building SRPMs  from source configuration management if the `
 Mock is currently being used for all Fedora builds. It is called by [Koji](https://fedoraproject.org/wiki/Koji) and [Copr](https://copr.fedorainfracloud.org) to build chroots and packages.
 
 ## Release Notes
-* [1.4.11](Release-Notes-1.4.11)
-* [1.4.10](Release-Notes-1.4.10)
-* [1.4.9](Release-Notes-1.4.9)
-* [1.4.8](Release-Notes-1.4.8)
-* [1.4.7](Release-Notes-1.4.7)
-* [1.4.6](Release-Notes-1.4.6)
-* [1.4.4](Release-Notes-1.4.4)
-* [1.4.3](Release-Notes-1.4.3)
-* [1.4.2](Release-Notes-1.4.2)
-* [1.4.1](Release-Notes-1.4.1)
+* [1.4.11](Release-Notes-1.4.11) (2018-06-12)
+* [1.4.10](Release-Notes-1.4.10) (2018-05-10)
+* [1.4.9](Release-Notes-1.4.9) (2018-02-12)
+* [1.4.8](Release-Notes-1.4.8) (2017-12-22)
+* [1.4.7](Release-Notes-1.4.7) (2017-10-31)
+* [1.4.6](Release-Notes-1.4.6) (2017-09-15)
+* [1.4.4](Release-Notes-1.4.4) (2017-08-22)
+* [1.4.3](Release-Notes-1.4.3) (2017-08-7)
+* [1.4.2](Release-Notes-1.4.2) (2017-06-20)
+* [1.4.1](Release-Notes-1.4.1) (2017-04-26)
 * [1.3.5](Release-Notes-1.3.5) - only for EL6
 * [1.3.4](Release-Notes-1.3.4)
 * [1.3.3](Release-Notes-1.3.3)
