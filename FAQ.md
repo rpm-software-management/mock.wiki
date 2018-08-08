@@ -24,3 +24,9 @@ A: This is not Mock error. This is because redhat-rpm-config in Fedora 28 contai
 The solution is to use mock's [bootstrap feature](https://github.com/rpm-software-management/mock/wiki/Release-Notes-1.4.1#bootstrap-chroot). It is not enabled by default, because there are still some [unresolved issues](https://github.com/rpm-software-management/mock/labels/bootstrap), but generally it works. Try:
 
     mock -r fedora-28-x86_64 --init --bootstrap-chroot
+
+### When I can expect next release
+
+Q: My pull-request got merge. When I can expect the next release with my fix?
+
+A: I try to stick to two month cadence. Check the last release date and add two months and you can set your expectation. Of course things like Christmass or summer holidays can add a few weeks. On the other hand the branching event in Fedora can make it shorter as I usually do a release a day before branching, because I had to add new configs there anyway.
