@@ -6,10 +6,12 @@ Released on 2018-08-13.
 
 - There is a new config option `print_main_output`, which allows you to override default behavior:
 
+```
     # By default, mock only prints the build log to stderr if it is a tty; you can
     # force it on here (for CI builds where there is no tty, for example) by
     # setting this to True, or force it off by setting it to False.
     # config_opts['print_main_output'] = None
+```
 
 - Following new environment variables are passed to mock from user environment: `http_proxy`, `ftp_proxy`, `https_proxy`, `no_proxy`.
 
