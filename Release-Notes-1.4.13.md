@@ -17,6 +17,8 @@ Released on 2018-08-13.
 
 - bash completion has been reworked and is now much simple and hopefully better
 
+- There are new configs for Fedora 30.
+
 ## Bugfixes:
 
 - Mockchain will again stop after the first failure if -c or --recurse is not used.
