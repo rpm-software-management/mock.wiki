@@ -39,3 +39,5 @@ Following contributors contributed to this release:
 * Tomasz Torcz
 
 Thank you.
+
+Note: version 1.4.12 has been skipped due error discovered during releasing.
