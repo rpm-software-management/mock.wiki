@@ -119,6 +119,12 @@ docker run --cap-add=SYS_ADMIN ...
 config_opts['docker_unshare_warning'] = False
 ```
 
+Because /sys is mounted read-only in Docker you have to put into `/etc/rpm/macros.netshared` in container the following line:
+```
+%_netsharedpath /sys:/proc
+```
+
+
 ## FAQ
 
 See separate page: [FAQ](FAQ)
