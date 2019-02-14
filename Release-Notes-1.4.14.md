@@ -10,7 +10,7 @@ Release together with `mock-core-configs-30.1` which has these changes:
 
 - `gpgcheck` is enabled for testing and debuginfo now.
 
-- Fedoras 29+ have included modular repos now. Additionaly there is now `module_platform_id` defined in these config, which allows you to install modules without errors.
+- Fedoras 29+ have included modular repos now. Additionally, there is now `module_platform_id` defined in these configs, which allows you to install modules without errors.
 
 ## Mock new features:
 
@@ -34,7 +34,7 @@ Another - more general - example from `site-defaults.cfg`:
 # which will result in "True"
 ```
 
-This feature can simplify mock's configs in feature. I intentionally did not use it now, because it is too fresh. Please experiment with this feature on your own and report any error or issues. If there would be none, then I will start using it in main configs.
+This feature can simplify mock's configs in the future. I intentionally did not use it now, because it is too fresh. Please experiment with this feature on your own and report any error or issues. If there would be none, then I will start using it in main configs.
 
 - Use 32-bit personality for armv7*/armv8* builds.
 
@@ -49,9 +49,9 @@ This feature can simplify mock's configs in feature. I intentionally did not use
 
 ## Bugfixes:
 
-- Added scientific linux on list of rhel clones [GH#228](https://github.com/rpm-software-management/mock/issues/228)
+- Added Scientific Linux on the list of RHEL clones [GH#228](https://github.com/rpm-software-management/mock/issues/228)
 
-- Fixed exclude pattern for bsdtar [GH#219](https://github.com/rpm-software-management/mock/issues/219)
+- Fixed exclude pattern for BSDTar [GH#219](https://github.com/rpm-software-management/mock/issues/219)
 
 - There used to be living part of `site-defaults.cfg`:
 
@@ -61,7 +61,7 @@ config_opts['bootstrap_module_enable'] = []
 config_opts['bootstrap_module_install'] = []
 ```
 
-This is now commented out by default and the defaults are set in mock code. You can still override it in `site-defaults.cfg`.
+This is now commented out by default, and the defaults are set in mock code. You can still override it in `site-defaults.cfg`.
 
 Following contributors contributed to this release:
 
