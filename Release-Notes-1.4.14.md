@@ -1,4 +1,4 @@
-Released on TBD (will be around branching which will happen on 2019-02-19).
+Released on 2019-02-19.
 
 Release together with `mock-core-configs-30.1` which has these changes:
 
@@ -67,6 +67,7 @@ Following contributors contributed to this release:
 
 * Bernhard Rosenkränzer
 * František Zatloukal
+* Pavel Raiskup
 * Petr Junák
 * Sam Fowler
 
