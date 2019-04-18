@@ -22,7 +22,7 @@ config_opts['dnf_common_opts'] = ['--setopt=deltarpm=False']
 
 ## Known issues:
 
-- On Fedora 30+, the createrepo_c prints its output to STDERR, which is fatal to mockchain. For the time being, I changed the mockchain behaviour and creterepo_c errors are not fatal. However mockchain print them as error even there is no error at all. [GH#249](https://github.com/rpm-software-management/mock/issues/249)
+- On Fedora 30+, the createrepo_c prints its output to STDERR, which is fatal to mockchain. For the time being, I changed the mockchain behaviour and creterepo_c errors are not fatal. However mockchain print them as error even there is no error at all. [[GH#249](https://github.com/rpm-software-management/mock/issues/249)]
 
 Following contributors contributed to this release:
 
