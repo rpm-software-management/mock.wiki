@@ -1,4 +1,4 @@
-Released on TBD.
+Released on 2019-04-22.
 
 ## Mock new features:
 
@@ -19,6 +19,14 @@ This change simplified `dnf_common_opts` default, which is now:
 ```
 config_opts['dnf_common_opts'] = ['--setopt=deltarpm=False']
 ```
+
+## Bugfixes:
+
+- In Flatpak, the method `distro.version()` returns float, which produced fatal error in Mock. This is now fixed [[RHBZ#1690374](https://bugzilla.redhat.com/show_bug.cgi?id=1690374)]
+
+- new rpm library now returns strings instead of bytes. Mock has been altered that it can accept both types [[RHBZ#1693759](https://bugzilla.redhat.com/show_bug.cgi?id=1693759)]
+
+- Mock used FileNotFoundError class for a error handling. This class is not defined in Python 2 and caused a traceback during an error handling [[RHBZ#1696234](https://bugzilla.redhat.com/show_bug.cgi?id=1696234)]
 
 ## Known issues:
 
