@@ -11,11 +11,11 @@ Mock is capable of building SRPMs  from source configuration management if the `
 Mock is currently being used for all Fedora builds. It is called by [Koji](https://fedoraproject.org/wiki/Koji) and [Copr](https://copr.fedorainfracloud.org) to build chroots and packages.
 
 ## Release Notes
-* [1.4.16](Release-Notes-1.4.16) (2019-05-22)
-* [1.4.15](Release-Notes-1.4.15) (2019-04-22)
-* [1.4.14](Release-Notes-1.4.14) (2019-02-19)
-* [1.4.13](Release-Notes-1.4.13) (2018-08-13)
-* [1.4.11](Release-Notes-1.4.11) (2018-06-12)
+* [1.4.16](Release-Notes-1.4.16) (2019-05-22) - python3 on el7
+* [1.4.15](Release-Notes-1.4.15) (2019-04-22) - Dynamic Build Requires; configurable list of disabled plugins; nice error for people not in mock group
+* [1.4.14](Release-Notes-1.4.14) (2019-02-19) - Jinja2 templates; choose decompress program for root_cache
+* [1.4.13](Release-Notes-1.4.13) (2018-08-13) - rawhide is gpg checked; new option `print_main_output`; proxy environmnet variables passed to mock; improved bash completation
+* [1.4.11](Release-Notes-1.4.11) (2018-06-12) - new options `--force-arch`, `--spec`, `chrootuser`; MicroDNF support; BSDTar support
 * [1.4.10](Release-Notes-1.4.10) (2018-05-10)
 * [1.4.9](Release-Notes-1.4.9) (2018-02-12)
 * [1.4.8](Release-Notes-1.4.8) (2017-12-22)
