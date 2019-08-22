@@ -1,7 +1,8 @@
 This plugin allows prints your build time environment, which may help identify problems or reproduced the build.
 
-It print information about the entire software build environment, any capabilities, and much more.
-The information is stored in file procenv.log in results directory.
+It prints information about the entire software build environment, any capabilities, and much more.
+The information is stored in file procenv.log in the results directory.
+It calls `procenv` command and stores its output.
 
 ## Configuration
 
