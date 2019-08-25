@@ -1,6 +1,6 @@
 # Mock
 
-Mock is a tool for building packages. It can build packages for different architectures and different Fedora, RHEL, and Mageia versions than the build host has. Mock creates chroots and builds packages in them. Its only task is to reliably populate a chroot and attempt to build a package in that chroot.
+Mock is a tool for building packages. It can build packages for different architectures and different Fedora, RHEL, and Mageia versions than the build host have. Mock creates chroots and builds packages in them. Its only task is to reliably populate a chroot and attempt to build a package in that chroot.
 
 Mock also offers a multi-package tool, mockchain, that can build chains of packages that depend on each other.
 
@@ -42,13 +42,13 @@ Mock is currently being used for all Fedora builds. It is called by [Koji](https
 
 ### Tar balls
 
-Tar balls can be found at: https://github.com/rpm-software-management/mock/releases
+Tar balls can be found at https://github.com/rpm-software-management/mock/releases
 
 ## Download
 
 If you want to contribute to the code, please checkout https://github.com/rpm-software-management/mock for more information.
 
-Otherwise just run 
+Otherwise, just run 
 
     dnf install mock
 
@@ -114,17 +114,17 @@ Note that you can track the progress of mock using the logs stored in `/var/lib/
 
 ## Mock inside Docker
 
-Since version 1.3.2 you can run mock inside of Docker. However you need to add `SYS_ADMIN` to docker container. I.e. run:
+Since version 1.3.2 you can run mock inside of Docker. However, you need to add `SYS_ADMIN` to the docker container. I.e. run:
 ```
 docker run --cap-add=SYS_ADMIN ...
 ```
 
-:warning: Please note, that Mock inside of Docker skips unsharing of namespace, so it run in the same namespace as other program in the same container. You should not run any other application inside of that container. Mock print warning about this. You can suppress this warning, when you put in config
+:warning: Please note, that Mock inside of Docker skips unsharing of a namespace, so it runs in the same namespace as another program in the same container. You should not run any other application inside of that container. Mock print warning about this. You can suppress this warning when you put in the config
 ```
 config_opts['docker_unshare_warning'] = False
 ```
 
-Because /sys is mounted read-only in Docker you have to put into `/etc/rpm/macros.netshared` in container the following line:
+Because /sys is mounted read-only in Docker you have to put into `/etc/rpm/macros.netshared` in a container the following line:
 ```
 %_netsharedpath /sys:/proc
 ```
@@ -151,7 +151,7 @@ If your problem is specific to EPEL, then [file it](https://bugzilla.redhat.com/
 Mock main config file is `/etc/mock/site-defaults.cfg`, which contains all defaults setting and all possible variables you can change.
 Then you have `/etc/mock/<buildroot>.cfg` for various buildroots, which contains settings for yum/dnf which are for various distribution different.
 
-When you want to alter the config you may copy one and edit it manually, however if koji is already using such an config, then you can use  `mock-config --help` for information how to generate one. E.g.:
+When you want to alter the config you may copy one and edit it manually, however, if koji is already using such a config, then you can use  `mock-config --help` for information how to generate one. E.g.:
  `koji mock-config --tag f21-build --arch=aarch64  f21`
 
 You should not alter `site-defaults.cfg` unless you want to change settings for all users. You should put your changes to `~/.mock/user.cfg` or to `~/.config/mock.cfg`.
