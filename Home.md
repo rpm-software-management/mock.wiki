@@ -114,6 +114,8 @@ Note that you can track the progress of mock using the logs stored in `/var/lib/
 
 ## Mock inside Docker
 
+By default, Mock uses systemd-nspawn to isolate build chroot. This is not necessary if you are running Mock inside a container and Mock is only one service you are running there. You can pass `--old-chroot` which will save you a lot of problems. It uses `chroot()` instead of `systemd-nspawn`.
+
 Since version 1.3.2 you can run mock inside of Docker. However, you need to add `SYS_ADMIN` to the docker container. I.e. run:
 ```
 docker run --cap-add=SYS_ADMIN ...
