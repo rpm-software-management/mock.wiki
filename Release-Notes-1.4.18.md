@@ -9,12 +9,12 @@ Released on 2019-08-27.
 
 ## Mock new features and bugfixes:
 
- * When foreign architect is detected, Mock will automatically enable `--forcearch`.
+ * When a foreign architect is detected, Mock will automatically enable `--forcearch`.
  * Support for subscription-manager has been added. See [RHEL chroots](Feature-rhelchroots.md) page.
  * bootstrap-chroot always explicitly install shadow-utils
- * Add [procenv plugin](Plugin-ProcEnv.md) for more detailed buildtime information. This plugin is disabled by default.
- * Resolved issues with SELinux from previous release. You may still experience some warnings, but none of them should be fatal.
- * SIGTERM, SIGPIPE and SIGHUP signals are now propagated to chroot.
+ * Add [procenv plugin](Plugin-ProcEnv.md) for more detailed build time information. This plugin is disabled by default.
+ * Resolved issues with SELinux from the previous release. You may still experience some warnings, but none of them should be fatal.
+ * SIGTERM, SIGPIPE, and SIGHUP signals are now propagated to chroot.
 
 ## Future
 
@@ -22,7 +22,7 @@ Note that in upcoming versions, I would like to:
 
  * drop python2 support as even EL7 version is running on python3 now.
  * drop EL7 support (likely spring 2020). I mean to stop building Mock for EL7. Building packages for EL7 using Mock will be still supported.
- * make DNF default package manager. E.g., you will have to state in config that you want to use yum explicitly.
+ * make DNF default package manager. E.g., you will have to state in the config that you want to use yum explicitly.
 
 Following contributors contributed to this release:
 
