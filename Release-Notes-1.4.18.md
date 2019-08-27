@@ -2,7 +2,7 @@ Released on 2019-08-27.
 
 ## Mock-core-configs new features:
 
- * New configs for RHEL. See [separate page](Feature-rhelchroots.md) for more info.
+ * New configs for RHEL. See [separate page](Feature-rhelchroots) for more info.
  * Fedora 31 has been added
  * Add local-source repo definition to Fedora Rawhide.
  * revert sysusers setting [RHBZ#1740545](https://bugzilla.redhat.com/show_bug.cgi?id=1737469)
@@ -10,7 +10,7 @@ Released on 2019-08-27.
 ## Mock new features and bugfixes:
 
  * When a foreign architect is detected, Mock will automatically enable `--forcearch`.
- * Support for subscription-manager has been added. See [RHEL chroots](Feature-rhelchroots.md) page.
+ * Support for subscription-manager has been added. See [RHEL chroots](Feature-rhelchroots) page.
  * bootstrap-chroot always explicitly install shadow-utils
  * Add [procenv plugin](Plugin-ProcEnv.md) for more detailed build time information. This plugin is disabled by default.
  * Resolved issues with SELinux from the previous release. You may still experience some warnings, but none of them should be fatal.
