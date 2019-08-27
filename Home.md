@@ -98,6 +98,7 @@ Every plugin has a corresponding wiki page with docs.
 * [forcearch](Feature-forcearch) - build for foreign architecture using emulated virtualization.
 * [nosync](Feature-nosync) - speed up build by making `fsync`(2) no-op.
 * [modularity](Feature-modularity) - support for Fedora Modularity.
+* [rhel chroots](Feature-rhelchroots) - builds for RHEL
 
 ## Using Mock outside your git sandbox
 
