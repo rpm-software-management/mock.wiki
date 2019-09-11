@@ -1,4 +1,4 @@
-Released on 2019-09-11.
+Released on 2019-09-10.
 
 ## Mock new features and bugfixes:
 
