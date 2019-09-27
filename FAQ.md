@@ -27,6 +27,6 @@ The solution is to use mock's [bootstrap feature](https://github.com/rpm-softwar
 
 ### When I can expect next release
 
-Q: My pull-request got merge. When I can expect the next release with my fix?
+Q: A developer merged my pull-request. When I can expect the next release with my fix?
 
 A: I try to stick to two month cadence. Check the last release date and add two months and you can set your expectation. Of course things like Christmas or summer holidays can add a few weeks. On the other hand the branching event in Fedora can make it shorter as I usually do a mock release a day before Fedora branches, because I had to add new configs there anyway.
