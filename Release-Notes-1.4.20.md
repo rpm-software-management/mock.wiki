@@ -16,6 +16,10 @@ This feature is now disabled by default. You can enable it using:
 
 It can be enabled or disabled on the command line using `--use-bootstrap-image` or `--no-bootstrap-image` options.
 
+Note however that also this is prerequisite:
+
+    config_opts['use_bootstrap_container'] = True # or --bootstrap-chroot option
+
 To specify which image should be used for bootstrap container you can put in config:
 
     config_opts['bootstrap_image'] = 'fedora:latest'
