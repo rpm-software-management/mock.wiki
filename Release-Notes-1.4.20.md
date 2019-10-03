@@ -12,13 +12,13 @@ Using this feature, **any** incompatible feature in either RPM or DNF can be use
 
 This feature is now disabled by default. You can enable it using:
 
-  config_opts['use_bootstrap_image'] = True
+    config_opts['use_bootstrap_image'] = True
 
 It can be enabled or disabled on the command line using `--use-bootstrap-image` or `--no-bootstrap-image` options.
 
 To specify which image should be used for bootstrap container you can put in config:
 
-  config_opts['bootstrap_image'] = 'fedora:latest'
+    config_opts['bootstrap_image'] = 'fedora:latest'
 
 This is a general config. Each config has specified its own image specified. E.g. CentOS 7 has `config_opts['bootstrap_image'] = 'centos:7'` in config. So unless you use your own config, you can enable this feature, and the right image will be used.
 
