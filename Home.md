@@ -171,7 +171,7 @@ The order of reading and evaluating configuration files is:
 
 ### Using `file://` URLs in configs
 
-Since version [1.4.1](Release-Notes-1.4.1) you cannot use `file://` in `baseurl` in Mock config's. If you want to use your local repo, you have to make it available inside of chroot using [`bind_mount` plugin](Plugin-BindMount).
+Since version [1.4.1](Release-Notes-1.4.1) you cannot use `file://` in `baseurl` in Mock config's. If you want to use your local repo, you have to make it available inside of chroot using [`bind_mount` plugin](Plugin-BindMount). This has been fixed and automatically handled in 1.4.20.
 
 ## See Also
 
