@@ -11,6 +11,7 @@ Mock is capable of building SRPMs  from source configuration management if the `
 Mock is currently being used for all Fedora builds. It is called by [Koji](https://fedoraproject.org/wiki/Koji) and [Copr](https://copr.fedorainfracloud.org) to build chroots and packages.
 
 ## Release Notes
+* [1.4.21](Release-Notes-1.4.21) (2019-11-01) - bugfixing
 * [1.4.20](Release-Notes-1.4.20) (2019-10-04) - Container image for bootstrap, Mockchain removed, New config option package_manager_max_attempts, Bind mount local repos to bootstrap chroot
 * [1.4.19](Release-Notes-1.4.19) (2019-09-10) - bugfixing
 * [1.4.18](Release-Notes-1.4.18) (2019-08-27) - subscription-manager support; procenv plugin; automatic forcearch; signals propagated in chroot
