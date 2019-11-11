@@ -16,3 +16,4 @@ This plugin is **enabled by default** and has the following values built-in:
 
 * `max_age_days` - when files in cache directory is older than this number of days, then such files are removed
 * `max_metadata_age_days` - when metadata (everything with suffix: ".sqlite", ".xml", ".bz2", ".gz") in cache directory is older than this number of days, then such files are removed.
+* `online` - when `False`, mock doesn't apply policies for `max_*_age_days` options (complements `--offline` option)
