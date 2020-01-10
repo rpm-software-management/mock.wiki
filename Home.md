@@ -6,6 +6,23 @@ Mock also offers a multi-package tool, mockchain, that can build chains of packa
 
 Mock is capable of building SRPMs  from source configuration management if the `mock-scm` package is present, then building the SRPM into RPMs. See `--scm-enable` in the documentation.
 
+## Content
+
+* [Status](#status)
+* [Release Notes](#release-notes)
+* [Tar balls](#tar-balls)
+* [Download](#download)
+* [Setup](#setup)
+* [Plugins](#plugins)
+* [Features](#features)
+* [Using Mock outside your git sandbox](#using-mock-outside-your-git-sandbox)
+* [FAQ](#faq)
+* [Exit codes](#exit-codes)
+* [Problems](#problems)
+* [Generate custom config file](#generate-custom-config-file)
+* [Using file:// URLs in configs](#using-file-urls-in-configs)
+* [See Also](#see-also)
+
 ## Status
 
 Mock is currently being used for all Fedora builds. It is called by [Koji](https://fedoraproject.org/wiki/Koji) and [Copr](https://copr.fedorainfracloud.org) to build chroots and packages.
@@ -48,6 +65,14 @@ Mock is currently being used for all Fedora builds. It is called by [Koji](https
 
 Tar balls can be found at https://github.com/rpm-software-management/mock/releases
 
+You can retrieve tar ball from command line:
+
+```
+git checkout --hard mock-1.4.20-1
+cd mock
+tito build --tgz
+```
+
 ## Download
 
 If you want to contribute to the code, please checkout https://github.com/rpm-software-management/mock for more information.
@@ -56,6 +81,7 @@ Otherwise, just run
 
     dnf install mock
 
+For nightly builds, please refer to [developer documentation](https://github.com/rpm-software-management/mock#nightly)
 ## Setup
 
 All users that are to use mock must be added to the *mock* group.
