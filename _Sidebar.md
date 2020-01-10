@@ -1,5 +1,6 @@
   
 - [[Home]]
+- [[Release Notes|Home#release-notes]]
 - [[FAQs|FAQ]]
 - [[Plugins|Home#plugins]]
 - [[Features|Home#features]]
