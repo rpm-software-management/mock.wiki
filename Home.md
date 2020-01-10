@@ -2,9 +2,20 @@
 
 Mock is a tool for building packages. It can build packages for different architectures and different Fedora, RHEL, and Mageia versions than the build host have. Mock creates chroots and builds packages in them. Its only task is to reliably populate a chroot and attempt to build a package in that chroot.
 
-Mock also offers a multi-package tool, mockchain, that can build chains of packages that depend on each other.
+Mock also offers a multi-package command (`--chain`), that can build chains of packages that depend on each other.
 
 Mock is capable of building SRPMs  from source configuration management if the `mock-scm` package is present, then building the SRPM into RPMs. See `--scm-enable` in the documentation.
+
+## Scope
+
+ * Mock is `rpmbuild(8)` wrapper. Mock try to simplify some step, which would be otherwise boring or complicated.
+ * Mock runs `rpmbuild(8)` in an isolated environment where is a minimal set of packages.
+ * Mock helps you find missing `BuildRequires` - if it is missing and package needs it, then the build fails.
+ * Mock can build packages for various platforms and architectures. Some combinations of hosts and targets may need an additional configuration depending on your host platform.
+ * Mock can prepare fresh build/development environment for specific RPM based OS.
+ * Mock needs to execute some tasks under root privileges and malicious RPMs can put your system at risk. Mock is not safe for unknown RPMs. If you want to build packages from untrusted sources, then use some wrapper around Mock like [OBS](https://openbuildservice.org/), [Copr](https://pagure.io/copr/copr/) or run Mock in a virtual machine.
+ * Mock is neither container nor VM. Mock does some isolation, but it does not aim to be fully isolated.
+ * Mock helps you to enter the buildroot and retrieve artifacts or run a code there for the purpose of debuging the build. It is not inteded to run any production or developer application from there. For such purposes you can use [podman](https://podman.io/) or [Flatpak](https://www.flatpak.org/).
 
 ## Content
 
