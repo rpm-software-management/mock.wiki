@@ -8,14 +8,14 @@ Mock is capable of building SRPMs from source configuration management if the `m
 
 ## Scope
 
- * Mock is `rpmbuild(8)` wrapper. Mock try to simplify some steps, which would be otherwise boring or complicated.
- * Mock runs `rpmbuild(8)` in an isolated environment where is a minimal set of packages.
+ * Mock is a `rpmbuild(8)` wrapper. Mock tries to simplify some steps, which would otherwise be boring or complicated.
+ * Mock runs `rpmbuild(8)` in an isolated environment consisting of a minimal set of packages.
  * Mock helps you find missing `BuildRequires` - if it is missing and package needs it, then the build fails.
  * Mock can build packages for various platforms and architectures. Some combinations of hosts and targets may need an additional configuration depending on your host platform.
- * Mock can prepare a fresh build/development environment for specific RPM-based OS.
- * Mock needs to execute some tasks under root privileges and malicious RPMs can put your system at risk. Mock is not safe for unknown RPMs. If you want to build packages from untrusted sources, then use some wrapper around Mock like [OBS](https://openbuildservice.org/), [Copr](https://pagure.io/copr/copr/) or run Mock in a virtual machine.
+ * Mock can prepare a fresh build/development environment for specific RPM-based operating systems.
+ * Mock needs to execute some tasks under root privileges, therefore malicious RPMs can put your system at risk. Mock is not safe for unknown RPMs. If you want to build packages from untrusted sources, then use some wrapper around Mock like [OBS](https://openbuildservice.org/), [Copr](https://pagure.io/copr/copr/) or run Mock in a virtual machine.
  * Mock is neither container nor VM. Mock does some isolation, but it does not aim to be fully isolated.
- * Mock helps you to enter the buildroot and retrieve artifacts or run code there for the purpose of debugging the build. It is not intended to run any production or developer application from there. For such purposes you can use [podman](https://podman.io/) or [Flatpak](https://www.flatpak.org/).
+ * Mock helps you open a shell within the buildroot to retrieve artifacts, or run commands for the purpose of debugging the build. It is not intended to run any production or developer application from there. For such purposes, you can use [podman](https://podman.io/) or [Flatpak](https://www.flatpak.org/).
 
 ## Content
 
