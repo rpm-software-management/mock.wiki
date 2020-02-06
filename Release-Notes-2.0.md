@@ -116,6 +116,8 @@ Released on **TODO**.
    package depends on updated **distribution-gpg-keys 1.36** package (avaiable
    in Fedora updates at the time of release).
 
+ * Fedora 29 configs EOLed (moved below `eol` subdirectory).
+
  * All the configuration files were modified to use templates, to de-duplicate
    a lot of stuff and many inconsistencies were fixed.
 
