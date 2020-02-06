@@ -11,32 +11,32 @@ Released on **TODO**.
  * The `--bootstrap-chroot` option is newly enabled by default, this can be
    disabled by `--no-bootstrap-chroot`, or by
    `config_opts['use_bootstrap'] = False`.  The content of bootstrap chroot
-   content is cached by default and never automatically updated, but one
-   can use a new `--scrub=bootstrap` to remove the caches.  The
-   `--scrub=all` was fixed to clean bootstrap as well (but `--clean`
+   is cached by default and never automatically updated, but one
+   can use the new `--scrub=bootstrap` to remove related caches.  The
+   `--scrub=all` was updated to clean bootstrap as well (but `--clean`
    doesn't touch bootstrap chroot at all).
 
  * The `use_bootstrap_container` configuration option was renamed to
-   `use_bootstrap` to better describe it's purpose and align with
-   `use_bootstrap_image` option.  Please migrate your custom
-   configuration.
+   `use_bootstrap` to better describe it's purpose (it never implied usage
+   of container technology) and to align with `use_bootstrap_image`
+   option.  Please migrate your custom configuration.
 
  * The output from `--debug-config` option now only shows the differences
-   from mock's defaults, and it newly doesn't expand the jinja template
-   statements.
+   from mock's defaults, and the output doesn't have the Jinja templates
+   expanded.
 
  * The `--old-chroot` and `--new-chroot` options were obsoleted by
-   `--isolation=chroot|nspawn`, defaults to `--isolation=nspawn`.  Please
-   migrate your tooling.
+   `--isolation=chroot|nspawn`, and still default to `--isolation=nspawn`.
+   Please migrate your tooling.
 
- * Mock now can now pre-configure DNF variables, e.g.:
-   `config_opts['dnf_vars'] = { 'stream': '8-stream' }`.
+ * Mock now can now pre-configure DNF variables (issue/346), e.g.
+   `config_opts['dnf_vars'] = { 'stream': '8-stream' }`
 
- * The `--use-bootstrap-image` regression was fixed, and should work
-   reliably now (`podman` still needs to be installed manually to make it
-   work).
+ * The regression in `--use-bootstrap-image` implementation was fixed (did
+   not work at all in `v1.4.21`), and should work reliably now (`podman`
+   still needs to be installed manually to make it work).
 
- * In mock conifg files we now prefer jinja templates, instead of
+ * In mock config files we now prefer Jinja templates, instead of
    previously used python expansion `"%(variable)" % ..`.  It is not
    likely, but if you use this in your custom config files, please
    migrate.
@@ -59,17 +59,17 @@ Released on **TODO**.
    `systemd-nspawn --console=pipe` (when `--isolation=nspawn` =default).
    (issue #432)
 
- * Better detection of host's package manager (dnf vs. yum), for both
+ * Better detection of host's package manager (DNF vs. YUM), for both
    bootstrap and normal chroot.  This should demotivate people from using
    `--dnf` and `--yum` options (issue/233).  More, on Fedora 31+ there's no
    real YUM package manager anymore (there only is `yum.rpm` which actually
    provides `/bin/yum` symlink to `/bin/dnf`).  This situation is now
    properly detected in mock, and the symlink is ignored (we fallback to
-   `dnf`).
+   DNF).
 
- * Better re-using of dnf/yum caches, in both normal and bootstrap chroot.
-   This is mostly given by previous bullet (yum vs. dnf detection).  To be
-   100% sure, we also newly rather bind-mount both yum and dnf cache
+ * Better re-using of DNF/YUM caches, in both normal and bootstrap chroot.
+   This is mostly given by previous bullet (YUM vs. DNF detection).  To be
+   100% sure, we also newly rather bind-mount both yum and DNF cache
    directories into the chroot.
 
  * Mock expands the config templates (aka `include()`) completely before
@@ -82,9 +82,9 @@ Released on **TODO**.
  * `mock --chain` file descriptor leak was fixed, so the descriptor usage
    is constant with multiple builds.
 
- * The jinja templating is now iteratively re-rendered (jinja expanded
-   into jinja), till there is something to expand.  Also we start the
-   jinja rendering a bit earlier in the codebase so the mock configuration
+ * The Jinja templating is now iteratively re-rendered (Jinja expanded
+   into Jinja), till there is something to expand.  Also we start the
+   Jinja rendering a bit earlier in the codebase so the mock configuration
    isn't really order-dependant (no matter which configuration option
    is set first).
 
