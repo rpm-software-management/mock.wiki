@@ -56,8 +56,8 @@ Released on **TODO**.
    `--bootstrap-chroot` now works (related [#381](../issues/381)).
 
  * Non-interactive commands in chroot are executed through
-   `systemd-nspawn --console=pipe` (when `--isolation=nspawn` =default).
-   ([#432](../issues/432)
+   `systemd-nspawn --console=pipe` (when `--isolation=nspawn`, default)
+   ([#432](../issues/432)).
 
  * Better detection of host's package manager (DNF vs. YUM), for both
    bootstrap and normal chroot.  This should demotivate people from using
@@ -82,13 +82,14 @@ Released on **TODO**.
  * `mock --chain` file descriptor leak was fixed, so the descriptor usage
    is constant with multiple builds.
 
- * The Jinja templating is now iteratively re-rendered (Jinja expanded
-   into Jinja), till there is something to expand.  Also we start the
-   Jinja rendering a bit earlier in the codebase so the mock configuration
-   isn't really order-dependant (no matter which configuration option
-   is set first).
+ * The Jinja templating is now iteratively re-rendered (when Jinja template
+   expands to another Jinja template), till there is something to expand.  Also
+   we start the Jinja rendering mechanism a bit earlier in the codebase so the
+   mock configuration isn't really order-dependant (no matter which
+   configuration option is set first).
 
- * Fix lvm plugin volume removal feature on modern systems (rhbz#1762728).
+ * Fix lvm plugin volume removal feature on modern systems
+   ([rhbz#1762728](https://bugzilla.redhat.com/1762728)).
 
  * We don't install `shadow-utils` (we don't need this one) and
    `distribution-gpg-keys` (we copy the keys from host instead), so this
@@ -98,7 +99,7 @@ Released on **TODO**.
  * The `--sources` parameter is not mandatory in `--buildsrpm` mode.
 
  * Mock now copies `/etc/pkg/ca-trust/extracted` into chroot
-   ([#397](../issues/397).
+   ([#397](../issues/397)).
 
  * The `success` and `fail` files are created under mockbuild user, not root.
 
