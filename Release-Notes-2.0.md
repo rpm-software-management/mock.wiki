@@ -1,4 +1,4 @@
-Released on **TODO**.
+Released on 2020-02-06.
 
 ## Mock 2.0 highlights:
 
