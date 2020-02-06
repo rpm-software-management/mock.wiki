@@ -69,7 +69,7 @@ Released on **TODO**.
 
  * Better re-using of DNF/YUM caches, in both normal and bootstrap chroot.
    This is mostly given by previous bullet (YUM vs. DNF detection).  To be
-   100% sure, we also newly rather bind-mount both yum and DNF cache
+   100% sure, we also newly rather bind-mount both DNF and DNF cache
    directories into the chroot.
 
  * Mock expands the config templates (aka `include()`) completely before
