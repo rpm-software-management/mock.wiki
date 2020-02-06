@@ -29,7 +29,7 @@ Released on **TODO**.
    `--isolation=chroot|nspawn`, and still default to `--isolation=nspawn`.
    Please migrate your tooling.
 
- * Mock now can now pre-configure DNF variables (issue/346), e.g.
+ * Mock now can now pre-configure DNF variables ([#346](../issues/346)), e.g.
    `config_opts['dnf_vars'] = { 'stream': '8-stream' }`
 
  * The regression in `--use-bootstrap-image` implementation was fixed (did
@@ -45,7 +45,7 @@ Released on **TODO**.
 
  * Loop device files are pre-populated even in `--isolation=nspawn`
    chroots, similarly to what is done with `--isolation=chroot`
-   (issue/298).
+   ([#298](../issues/298)).
 
  * The `include()` statement in mock config now also accepts relative path
    names (relative against `config_opts['config_path']` for now).
@@ -53,15 +53,15 @@ Released on **TODO**.
  * The host local repositories from mock config files
    (like `baseurl=file://`) are now correctly bind-mounted to boostrap
    chroot.  So installing RPM from such repositories with
-   `--bootstrap-chroot` now works (related issue/381).
+   `--bootstrap-chroot` now works (related [#381](../issues/381)).
 
  * Non-interactive commands in chroot are executed through
    `systemd-nspawn --console=pipe` (when `--isolation=nspawn` =default).
-   (issue #432)
+   ([#432](../issues/432)
 
  * Better detection of host's package manager (DNF vs. YUM), for both
    bootstrap and normal chroot.  This should demotivate people from using
-   `--dnf` and `--yum` options (issue/233).  More, on Fedora 31+ there's no
+   `--dnf` and `--yum` options ([#233](../issues/233)).  More, on Fedora 31+ there's no
    real YUM package manager anymore (there only is `yum.rpm` which actually
    provides `/bin/yum` symlink to `/bin/dnf`).  This situation is now
    properly detected in mock, and the symlink is ignored (we fallback to
@@ -97,7 +97,8 @@ Released on **TODO**.
 
  * The `--sources` parameter is not mandatory in `--buildsrpm` mode.
 
- * Mock now copies `/etc/pkg/ca-trust/extracted` into chroot (issue/397).
+ * Mock now copies `/etc/pkg/ca-trust/extracted` into chroot
+   ([#397](../issues/397).
 
  * The `success` and `fail` files are created under mockbuild user, not root.
 
