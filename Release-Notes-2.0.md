@@ -124,6 +124,8 @@ Released on **TODO**.
    this option it wouldn't make sense to do anything (neither bootstrap chroot
    is installable).
 
+Both mock and mock-core-configs packages need to be updated together as pair.
+
 Following contributors contributed to this release:
 
  * Dominik Tureček
