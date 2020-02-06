@@ -6,7 +6,7 @@ Released on **TODO**.
    two-number pattern.  Don't panic, this isn't really special major
    release - the change was only done to move from the
    `<UNUSED>.<MAJOR>.<MINOR>` pattern to `<MAJOR>.<MINOR>`, so practically
-   we went with `v2.0` instead of previously planned `v1.5.0`.
+   we went with *v2.0* instead of previously planned *v1.5.0*.
 
  * The `--bootstrap-chroot` option is newly enabled by default, this can be
    disabled by `--no-bootstrap-chroot`, or by
@@ -112,13 +112,17 @@ Released on **TODO**.
 
 ## Mock-core-configs 32.0
 
- * Added configs for Fedora 32, Fedora Rawhide configs moved to F33
+ * Added configs for **Fedora 32**, Fedora Rawhide configs moved to F33.  The new
+   package depends on updated **distribution-gpg-keys 1.36** package (avaiable
+   in Fedora updates at the time of release).
 
  * All the configuration files were modified to use templates, to de-duplicate
-   a lot of things.
+   a lot of stuff and many inconsistencies were fixed.
 
  * On el7, mock/mock-core-configs automatically enable `use_bootstrap_image`
-   feature because otherwise it's not possible to even install bootstrap chroot.
+   option for **Fedora 31+** chroots (ZSTD compression enabled for RPMs) because without
+   this option it wouldn't make sense to do anything (neither bootstrap chroot
+   is installable).
 
 Following contributors contributed to this release:
 
