@@ -25,6 +25,9 @@ Released on 2020-02-06.
    from mock's defaults, and the output doesn't have the Jinja templates
    expanded.
 
+ * The `config_opts['dnf.conf']` replaced `config_opts['yum.conf']`.  Both
+   still work, but only one of them can exist one config file.
+
  * The `--old-chroot` and `--new-chroot` options were obsoleted by
    `--isolation=chroot|nspawn`, and still default to `--isolation=nspawn`.
    Please migrate your tooling.
