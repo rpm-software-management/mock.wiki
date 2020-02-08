@@ -10,10 +10,10 @@ The disadvantage is that you will need more storage in `/var/lib/mock`, the buil
 
 The advantage is that you can use a stable version of OS to build packages for even most recent OS. And vice versa.
 
-This feature is not enabled by default right now. If you want to enable it you can use `--bootstrap-chroot` command-line option or set:
+This feature is enabled by default. If you want to disable it you should set:
 
 ```
-    config_opts['use_bootstrap_container'] = True
+    config_opts['use_bootstrap_container'] = False
 ```
 
 in your configuration.
