@@ -13,7 +13,7 @@ The advantage is that you can use a stable version of OS to build packages for e
 This feature is enabled by default. If you want to disable it you should set:
 
 ```
-    config_opts['use_bootstrap_container'] = False
+    config_opts['use_bootstrap'] = False
 ```
 
 in your configuration.
