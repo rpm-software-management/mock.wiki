@@ -55,8 +55,14 @@ Since version 1.3.4, there is support for [dist-git](https://github.com/release-
 
 In this example, mock will clone `master` branch of `github.com/xsuchy/rpmconf.git` and use `./rpmconf.spec` in that directory to build rpm package:
 
-    mock -r fedora-22-x86_64 --scm-enable --scm-option method=git --scm-option package=rpmconf --scm-option git_get=set --scm-option spec=rpmconf.spec \
-       --scm-option branch=master --scm-option write_tar=True --scm-option git_get='git clone https://github.com/xsuchy/rpmconf.git'
+    mock -r fedora-22-x86_64 \
+         --scm-enable \
+         --scm-option method=git \
+         --scm-option package=rpmconf \
+         --scm-option spec=rpmconf.spec \
+         --scm-option branch=master \
+         --scm-option write_tar=True \
+         --scm-option git_get='git clone https://github.com/xsuchy/rpmconf.git'
 
 Or you can:
 
