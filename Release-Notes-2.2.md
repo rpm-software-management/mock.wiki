@@ -1,4 +1,4 @@
-Released on 2020-04-01.
+Released on 2020-04-02.
 
 ## Mock 2.2 new features:
 
