@@ -2,17 +2,17 @@ Released on 2020-04-01.
 
 ## Mock 2.2 new features:
 
- * Mock no more strictly depends on `mock-core-configs` package, but depends on
-   `mock-configs` instead.  Even though `mock-core-configs` package still
-   provides `mock-configs`, other packages may/could too - so users can have
-   alternatives for `mock-core-configs` ([#544](../pulls/544)).
-
  * `/etc/mock/site-defaults.cfg` was moved from /etc to %doc, and the
    config file is now much smaller (and moved to `mock-core-configs`).
    Even before the file was meant to be documentation-only (everything
    commented-out), but since it was also configuration file - with
    frequent updates in RPM - it was very easy to stop following what's new
    there ([#555](../pulls/555)).
+
+ * Mock no more strictly depends on `mock-core-configs` package, but depends on
+   `mock-configs` instead.  Even though `mock-core-configs` package still
+   provides `mock-configs`, but other packages can as well, so users now can
+   provide alternatives to `mock-core-configs` ([#544](../pulls/544)).
 
  * New `config_opts['isolation']` option invented (alternative to
    `--isolation`) to replace boolean `config_opts['use_nspawn']`.  The
