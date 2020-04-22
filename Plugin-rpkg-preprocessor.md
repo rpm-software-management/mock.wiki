@@ -1,4 +1,6 @@
-This plugin allows you to run preprocessing on an input spec file just before srpm build is started. Preprocessing is implemented by a simple `preproc` language which allows you to place: <code>{{{&nbsp;<bash_code>&nbsp;}}}</code> tags into any text file. When you run such text file through `preproc` command-line utility, a "rendered" text file is output where all the <code>{{{&nbsp;<bash_code>&nbsp;}}}</code> tags are now replaced by standard output of the executed `<bash_code>` that was inside the <code>{{{&nbsp;}}}</code> tags.
+This plugin allows you to run preprocessing on an input spec file just before srpm build is started.
+
+Preprocessing is implemented by a simple `preproc` language which allows you to place: <code>{{{&nbsp;<bash_code>&nbsp;}}}</code> tags into any text file. When you run such text file through `preproc` command-line utility, a "rendered" text file is output where all the <code>{{{&nbsp;<bash_code>&nbsp;}}}</code> tags are now replaced by standard output of the executed `<bash_code>` that was inside the <code>{{{&nbsp;}}}</code> tags.
 
 `preproc` also allows you to load a certain library of macros (by `-s` switch on its command-line) which are essentially just bash functions that you can afterward use from any <code>{{{&nbsp;}}}</code> tag in the input text file.
 
