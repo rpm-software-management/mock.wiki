@@ -1,10 +1,10 @@
-This plugin allows you to run preprocessing on an input spec file just before srpm build is started. Preprocessing is implemented by a simple `preproc` language, which allows you to place `{{{ <bash_code> }}}` into any text file. When you run such text file through `preproc` command-line utility, a "rendered" text file is output where all the `{{{ <bash_code> }}}` tags are now replaced by standard output of the executed `<bash_code>` that was inside the `{{{ }}}` tags.
+This plugin allows you to run preprocessing on an input spec file just before srpm build is started. Preprocessing is implemented by a simple `preproc` language which allows you to place: `{{{ <bash_code> }}}` tags into any text file. When you run such text file through `preproc` command-line utility, a "rendered" text file is output where all the `{{{ <bash_code> }}}` tags are now replaced by standard output of the executed `<bash_code>` that was inside the `{{{ }}}` tags.
 
-`preproc` also allows you to load a certain library of "macros" (by `-s` switch on its command-line) which are essentially just bash functions that you can afterward use from any `{{{ }}}` tag in the input text file.
+`preproc` also allows you to load a certain library of macros (by `-s` switch on its command-line) which are essentially just bash functions that you can afterward use from any `{{{ }}}` tag in the input text file.
 
 One such library is called `rpkg-macros` and its macros are documented [here](https://docs.pagure.org/rpkg-util/macro_reference.html). These macros are specialized to render rpm spec file's dynamically based on surrounding git metadata. They need the spec file you are building srpm from to be placed in a git repository.
 
-`preproc` with `rpkg-macros` library loaded is exactly what is used to perform preprocessing on spec file by the `rpkg preprocessor` plugin. Instead of calling `preproc` directly with the `-s` switch to load `rpkg-macros`, we use a tiny `preproc-rpmspec` wrapper that does this but it could be done either way.
+`preproc` with `rpkg-macros` library loaded is exactly what is used to perform preprocessing on spec file by the `rpkg_preprocessor` plugin. Instead of calling `preproc` directly with the `-s` switch to load `rpkg-macros`, we use a tiny `preproc-rpmspec` wrapper that does this but it could be done either way.
 
 Note that just enabling the plugin is not enough to get spec file preprocessed. You additionally need `rpkg.conf` file placed next to the spec file with the following content:
 
@@ -13,7 +13,7 @@ Note that just enabling the plugin is not enough to get spec file preprocessed. 
 
 That's because for some packages you might want to have preprocessing disabled even though the plugin is globally enabled. Note that even if you have rpkg preprocessing globally enabled (e.g. in `/etc/mock/site-defaults.cfg`) and the `rpkg.conf` file is present with the required content to enable preprocessing, you still have an option to disable preprocessing on command-line by using mock's option `--disable-plugin=rpkg_preprocessor`. There is also `--enable-plugin=rpkg_preprocessor` to do the opposite.
 
-There is currently only one mock command that does invoke the `rpkg preprocessor` plugin (if all the conditions above are satisfied): `mock --buildsrpm`. The plugin is not employed for rebuilding existing srpms with `mock --rebuild` command or any other mock operation currently.
+There is currently only one mock command that does invoke the `rpkg_preprocessor` plugin (if all the conditions above are satisfied): `mock --buildsrpm`. This plugin is not employed for rebuilding existing srpms with `mock --rebuild` command or any other mock operation currently.
 
 An example usage with the `mock --buildsrpm` command is:
 
@@ -36,7 +36,7 @@ The plugin supports the following configuration options (mentioned together with
 * `requires` option specifies requirements to perform the preprocessing operation. The operation is done in a chroot where srpm is built afterwards so the tool(s) to perform preprocessing need to be installed there first
 * `cmd` option defines the actual command to run the preprocessing operation.
 
-`requires` and `cmd` options are there for possible future updates in the used tooling. You don't need to modify these options to get the default preprocessing functionality. The only line needed in `/etc/mock/site-defaults.cfg` to enable the plugin is:
+`requires` and `cmd` options are there for possible future updates in the used tooling. You don't need to modify these options to get the default preprocessing functionality. The only line needed in `/etc/mock/site-defaults.cfg` to enable this plugin is:
 
     config_opts['plugin_conf']['rpkg_preprocessor_enable'] = True
 
