@@ -7,13 +7,21 @@ $ mock -r fedora-28-ppc64le shell
 ERROR: Cannot build target ppc64le on arch x86_64, because it is not listed in legal_host_arches ('ppc64le',)
 ```
 
-Now, you can build for any architecture using new option --force-arch ARCH. [GH#120](https://github.com/rpm-software-management/mock/issues/120) You have to have installed package `qemu-user-static`, which is a new soft dependence. Try this:
+Now, you can build for any architecture using a new option --force-arch ARCH. [GH#120](https://github.com/rpm-software-management/mock/issues/120) You have to have installed package `qemu-user-static`, which is a new soft dependence. Try this:
 
 ```
 $ sudo dnf install qemu-user-static
 $ mock -r fedora-28-ppc64le --forcearch ppc64le shell
 ```
 
-and you get the prompt in PPC64LE Fedora. You can do this for any architecture supported by QEMU. Note: Do not confuse `--forcearch` and `--arch` which are very different options.
+and you get the prompt in PPC64LE Fedora. You can do this for any architecture supported by QEMU. 
+You got just `INFO` in the log stating:
 
-This has been added in Mock 1.4.11.
+```
+INFO: Unable to build arch ppc64le natively on arch x86_64. Setting forcearch to use software emulation.
+```
+
+
+Note: Do not confuse `--forcearch` and `--arch` which are very different options.
+
+This has been added to Mock 1.4.11.
