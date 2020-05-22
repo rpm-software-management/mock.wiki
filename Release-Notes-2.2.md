@@ -84,6 +84,19 @@ Released on 2020-04-02.
    `rpm -qa`.  This broke builds on targets with incompatible RPMDB
    backends before (e.g. OpenMandriva).
 
+## Mock-core-configs 32.6
+
+ * The `site-defaults.cfg` config file was moved from mock to
+   `mock-core-configs`.
+
+ * The `config_opts['isolation']` is now used instead of
+   `config_opts['use_nspawn']`, when necessary.
+
+ * We declare the minimal version of `mock` by `Requires:` now.  At this
+   point it is version **2.2+**.
+
+ * The default bootstrap image was specified for Amazon Linux conifgs.
+
 Following contributors contributed to this release:
 
  * Neal Gompa
