@@ -24,11 +24,6 @@ Released on 2020-05-22.
  * braced dnf variables are now expanded in repo URLs,
    [PR#577](../pulls/577), (dmarshall@gmail.com).
 
-## Mock-core-configs 32.7
-
- * All the openSUSE configs were changed to use the download redirector,
-   [#553](../issues/553), (ngompa13@gmail.com).
-
 Following contributors contributed to this release:
 
  * David Marshall
