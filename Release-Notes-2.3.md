@@ -19,7 +19,7 @@ Released on 2020-05-22.
  * use-cases with `--rootdir` and `--bootstrap-chroot` were fixed, [#560](../issues/560),
 
  * use bootstrap (not host's) `/bin/rpm` when producing list of installed packages,
-   [PR#568](../pulls/568),, (pmatilai@redhat.com),
+   [PR#568](../pulls/568), (pmatilai@redhat.com),
 
  * braced dnf variables are now expanded in repo URLs,
    [PR#577](../pulls/577), (dmarshall@gmail.com).
