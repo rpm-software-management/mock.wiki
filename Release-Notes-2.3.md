@@ -14,9 +14,9 @@ Released on 2020-05-22.
  * local mirrorlists are correctly bind-mounted to bootstrap chroot,
    [RHBZ#1816696](https://bugzilla.redhat.com/1816696),
 
- * traceback for invalid `getresuid()` call [#571](../issues/571),
+ * traceback for invalid `getresuid()` call, [#571](../issues/571),
 
- * use-cases with `--rootdir` and `--bootstrap-chroot` were fixed [#560](../issues/560),
+ * use-cases with `--rootdir` and `--bootstrap-chroot` were fixed, [#560](../issues/560),
 
  * use bootstrap (not host's) `/bin/rpm` when producing list of installed packages,
    [PR#568](../pulls/568),, (pmatilai@redhat.com),
@@ -26,7 +26,7 @@ Released on 2020-05-22.
 
 ## Mock-core-configs 32.7
 
- * All the openSUSE configs were changed to use the download redirector
+ * All the openSUSE configs were changed to use the download redirector,
    [#553](../issues/553), (ngompa13@gmail.com)
 
 Following contributors contributed to this release:
