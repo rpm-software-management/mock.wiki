@@ -27,7 +27,7 @@ Released on 2020-05-22.
 ## Mock-core-configs 32.7
 
  * All the openSUSE configs were changed to use the download redirector,
-   [#553](../issues/553), (ngompa13@gmail.com)
+   [#553](../issues/553), (ngompa13@gmail.com).
 
 Following contributors contributed to this release:
 
