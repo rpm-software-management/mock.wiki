@@ -53,12 +53,12 @@ Mock is currently being used for all Fedora builds. It is called by [Koji](https
 * [1.4.14](Release-Notes-1.4.14) (2019-02-19) - Jinja2 templates; choose decompress program for root_cache
 * [1.4.13](Release-Notes-1.4.13) (2018-08-13) - rawhide is gpg checked; new option `print_main_output`; proxy environmnet variables passed to mock; improved bash completation
 * [1.4.11](Release-Notes-1.4.11) (2018-06-12) - new options `--force-arch`, `--spec`, `chrootuser`; MicroDNF support; BSDTar support
-* [1.4.10](Release-Notes-1.4.10) (2018-05-10)
-* [1.4.9](Release-Notes-1.4.9) (2018-02-12)
-* [1.4.8](Release-Notes-1.4.8) (2017-12-22)
-* [1.4.7](Release-Notes-1.4.7) (2017-10-31)
-* [1.4.6](Release-Notes-1.4.6) (2017-09-15)
-* [1.4.4](Release-Notes-1.4.4) (2017-08-22)
+* [1.4.10](Release-Notes-1.4.10) (2018-05-10) - new overlayfs plugin; bind_mount can mount even files; chroot_scan can retrieve artifacts even from failed builds; introduced symlinks to rawhide configs
+* [1.4.9](Release-Notes-1.4.9) (2018-02-12) - split of stdout and stderr; new option `optstimeout` 
+* [1.4.8](Release-Notes-1.4.8) (2017-12-22) - new option `--config-opts`
+* [1.4.7](Release-Notes-1.4.7) (2017-10-31) - new option `chrootgroup`; config options for bootstrap; recognize DeskOS; handle network namespace in systemd container on our own
+* [1.4.6](Release-Notes-1.4.6) (2017-09-15) - separation of mock-core-configs; new command `--debug-config`; short option `-N` for `--no-cleanup-after`
+* [1.4.4](Release-Notes-1.4.4) (2017-08-22) - rename group inside of chroot from mockbuild to mock
 * [1.4.3](Release-Notes-1.4.3) (2017-08-7)
 * [1.4.2](Release-Notes-1.4.2) (2017-06-20)
 * [1.4.1](Release-Notes-1.4.1) (2017-04-26)
