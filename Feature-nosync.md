@@ -4,6 +4,7 @@ One of the reasons why mock has always been quite slow is because installing a l
 How to activate it?
 You need to install the `nosync` package and for multilib systems (`x86_64`), you need versions for both architectures. Then it can be enabled in mock by setting
 ```
+# dnf install nosync
 config_opts['nosync'] = True
 ```
 If you cannot install both architectures of nosync (for example on RHEL) and still want mock to use it, you can force its usage. Then expect there can be harmless error messages from ld.so when a 32bit program is executed, but it should otherwise work fine for 64bit binaries. Forcing is done using
