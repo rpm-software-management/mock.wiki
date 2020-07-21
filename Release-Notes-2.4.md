@@ -1,4 +1,4 @@
-Released on TBD - 2020-05-22.
+Released on - 2020-07-21.
 
 ## Mock 2.4 features:
 
