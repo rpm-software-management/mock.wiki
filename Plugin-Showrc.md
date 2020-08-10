@@ -9,6 +9,6 @@ You can enable the plugin using this settings:
     config_opts['plugin_conf']['showrc_enable'] = True
     config_opts['plugin_conf']['showrc_opts'] = {}
 
-Available since version XXXXXX
+Available since version 2.4.2
 
 This plugin is DISABLED by default.
