@@ -128,6 +128,7 @@ By default, builds are done in `/var/lib/mock`, so be sure you have room. Starti
 * [root_cache](Plugin-RootCache) - cache buildroots (as tar file)
 * [scm](Plugin-Scm) - SCM integration module - builds directly from Git or Svn
 * [selinux](Plugin-SELinux) - on SELinux enabled box, this plugin will pretend, that SELinux is disabled in build environment
+* [showrc](Plugin-Showrc) - Log the content of `rpm --showrc` for capturing all defined macros
 * [sign](Plugin-Sign) - call command on the produced rpm
 * [tmpfs](Plugin-Tmpfs) - mount buildroot directory as tmpfs
 * [yum_cache](Plugin-YumCache) - mount `/var/cache/yum` of your host machine to chroot
