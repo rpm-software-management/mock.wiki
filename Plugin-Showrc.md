@@ -1,4 +1,4 @@
-This plugin dumps all the build time RPM macros (via `rpm --showrc`) into result directory as `showrc.log` file, which may help identify problems or reproduced the build.
+This plugin dumps all the build time RPM macros (via `rpm --showrc`) into result directory as `showrc.log` file, which may help identify problems of (or reproduce) the build.
 
 It prints information about all defined RPM macros.
 
