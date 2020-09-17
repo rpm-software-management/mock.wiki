@@ -163,25 +163,56 @@ where `<configname>` is the name of a configuration file from `/etc/mock/`, with
 
 Note that you can track the progress of mock using the logs stored in `/var/lib/mock/<configfile>/result`
 
-## Mock inside Docker
+## Mock inside Podman, Fedora Toolbox or Docker container
 
-By default, Mock uses systemd-nspawn to isolate build chroot. This is not necessary if you are running Mock inside a container and Mock is only one service you are running there. You can pass `--old-chroot` which will save you a lot of problems. It uses `chroot()` instead of `systemd-nspawn`.
+By default, Mock uses systemd-nspawn (`--isolation=nspawn`) to isolate build
+chroot.  This is not necessary if you are running Mock inside a container, and
+Mock is the only service running there.  Also, spawning **containers  inside
+containers** isn't implemented in Mock, so switching to `--isolation=simple` is
+mandatory.  Mock is, though, able to automatically detect a container
+environment, and switch to `--isolation=simple`.
 
-Since version 1.3.2 you can run mock inside of Docker. However, you need to add `SYS_ADMIN` to the docker container. I.e. run:
+One can even run Mock in unprivileged, rootless Podman container (using user
+namespaces), without any special tweaks - the only necessary step is to run the
+container with `--privileged` option.  Here, read the podman-run manual page for
+more info, but `--privileged` - by Podman nature - can not give the process more
+permissions than the UID running the podman process already has; in other words
+- `podman run --privileged` is not the same thing as putting the UID into
+`docker` group, and running `docker run --privileged`!
+
+So, as any **non-privileged user**, you can simply do:
+
+```
+$ podman run --rm --privileged -ti fedora:32 bash
+# dnf install -y mock
+# useradd mockbuilder
+# usermod -a -G mock mockbuilder
+# su - mockbuilder
+$ mock https://some/online.src.rpm
+$ mock --shell
+#> ...
+# etc
+```
+
+And similarly in `toolbox enter`.
+
+You can run Mock in Docker container, however, you need to add `SYS_ADMIN`
+capability to the docker container (or use `--privileged`).  I.e. run the
+container like:
+
 ```
 docker run --cap-add=SYS_ADMIN ...
 ```
 
-:warning: Please note, that Mock inside of Docker skips unsharing of a namespace, so it runs in the same namespace as another program in the same container. You should not run any other application inside of that container. Mock print warning about this. You can suppress this warning when you put in the config
+:warning: Please note that Mock run inside of Docker container skips unsharing
+of a namespace, so it runs in the same namespace as any another program in the
+same container.  That means you should not run any other application inside of
+that container.  Mock prints warning about this.  You can suppress this warning
+when you put in the config
+
 ```
 config_opts['docker_unshare_warning'] = False
 ```
-
-Because /sys is mounted read-only in Docker you have to put into `/etc/rpm/macros.netshared` in a container the following line:
-```
-%_netsharedpath /sys:/proc
-```
-
 
 ## FAQ
 
