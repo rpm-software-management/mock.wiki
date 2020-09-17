@@ -174,13 +174,13 @@ environment, and switch to `--isolation=simple`.
 
 One can even run Mock in unprivileged rootless Podman container (using user
 namespaces) without any special tweaks - the only necessary step is to run the
-container with `--privileged` option.  Here, read the podman-run manual page for
-more info, but `--privileged` - by Podman nature - can not give the process more
-permissions than the UID running the podman process already has; in other words
-- `podman run --privileged` is not the same thing as putting the UID into
-`docker` group, and running `docker run --privileged`!
+container with `--privileged` option.  Read the podman-run manual page for more
+info, but `--privileged` - by the Podman nature - can not give the process more
+permissions than the UID running the podman process already has; in other
+words - `podman run --privileged` is completely different thing from
+`docker run --privileged`!
 
-So, as any **non-privileged user**, you can simply do:
+So simply, as any **non-privileged user**, do:
 
 ```
 $ podman run --rm --privileged -ti fedora:32 bash
