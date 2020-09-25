@@ -165,15 +165,14 @@ Note that you can track the progress of mock using the logs stored in `/var/lib/
 
 ## Mock inside Podman, Fedora Toolbox or Docker container
 
-By default, Mock uses systemd-nspawn (`--isolation=nspawn`) to isolate build
-chroot.  This is not necessary if you are running Mock inside a container, and
-Mock is the only service running there.  Also, spawning **containers  inside
-containers** isn't implemented in Mock, so switching to `--isolation=simple` is
-mandatory.  Mock is, though, able to automatically detect a container
-environment, and switch to `--isolation=simple`.
+By default, Mock uses systemd-nspawn to isolate the build in chroot.  This is
+not necessary though if you run Mock inside a container, and Mock is the only
+service running there.  NB spawning **containers  inside containers** isn't
+implemented in Mock, so switching to `--isolation=simple` is mandatory.  Mock
+is, though, able to automatically detect a container environment, and switch to
+`--isolation=simple`.
 
-One can even run Mock in unprivileged rootless Podman container (using user
-namespaces) without any special tweaks - the only necessary step is to run the
+One can even run Mock in unprivileged rootless Podman container without any special tweaks - the only necessary step is to run the
 container with `--privileged` option.  Read the podman-run manual page for more
 info, but `--privileged` - by the Podman nature - can not give the process more
 permissions than the UID running the podman process already has; in other
