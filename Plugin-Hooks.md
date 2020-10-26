@@ -26,4 +26,4 @@ Where `HOOK_NAME` is one of:
 * rollback_to
 * scrub
 
-You can get inspired by existing [plugins](https://github.com/rpm-software-management/mock/tree/devel/mock/py/mockbuild/plugins).
+You can get inspired by existing [plugins](https://github.com/rpm-software-management/mock/tree/master/mock/py/mockbuild/plugins).
