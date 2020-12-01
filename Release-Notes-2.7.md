@@ -1,4 +1,4 @@
-Released on - 2020-09-15.
+Released on - 2020-12-01.
 
 ## Mock 2.7 new features:
 
