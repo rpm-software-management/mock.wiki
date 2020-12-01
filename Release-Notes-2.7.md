@@ -2,10 +2,23 @@ Released on - 2020-12-01.
 
 ## Mock 2.7 new features:
 
- * External (non-RPM) build requires proof of concept introduced.  Initially
+ * [External (non-RPM) build requires](Feature-external-deps) proof of concept introduced. Initially,
    there's only a support for PyPI and Crates packages.  Any feedback and
-   patches (e.g. for other software providers) are welcome!  See the [feature
-   page](Feature-external-deps) for more info.
+   patches (e.g. for other software providers) are welcome! It is disabled by default. It can be enabled using:
+
+```
+config_opts['external_buildrequires'] = True
+```
+
+   and then you can use in SPEC files:
+
+```
+BuildRequires: external:pypi:foo
+```
+
+   For more details see [feature page](Feature-external-deps).
+
+
 
  * There's a new plugin for pre-processing the input spec files; so the input
    spec file "templates" are instantiated right before the source RPM build is
