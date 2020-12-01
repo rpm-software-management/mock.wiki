@@ -49,7 +49,7 @@ Released on - 2020-12-01.
     Mock just ignored the failure ([koji#2570]).
 
   * Strange failure on RHEL 8 s390x issue fixed by removing one (probably
-    invalid) logging call from `preexec_fn`, but the [PR#653] still needs
+    invalid) logging call from `preexec_fn`, but the [PR#654] still needs
     proper fix (help is welcome).
 
 The following contributors contributed to this release:
@@ -66,6 +66,6 @@ Thank you!
 [rhbz#1175346]: https://bugzilla.redhat.com/1175346
 [issue#560]: https://github.com/rpm-software-management/mock/issues/650
 [issue#639]: https://github.com/rpm-software-management/mock/issues/639
-[issue#654]: https://github.com/rpm-software-management/mock/issues/654
+[PR#654]: https://github.com/rpm-software-management/mock/pull/654
 [issue#638]: https://github.com/rpm-software-management/mock/issues/638
 [koji#2570]: https://pagure.io/koji/issue/2570
