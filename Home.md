@@ -127,6 +127,7 @@ By default, builds are done in `/var/lib/mock`, so be sure you have room. Starti
 * [package_state](Plugin-PackageState) - dumps list of available and installed packages
 * [pm_request](Plugin-PMRequest) - executes package manager commands requested by processes running in the chroot
 * [procenv](Plugin-ProcEnv) - dumps the build process runtime within the chroot.
+* [rpkg_preprocessor](Plugin-rpkg-preprocessor) - preprocess the input spec file just before srpm build starts
 * [root_cache](Plugin-RootCache) - cache buildroots (as tar file)
 * [scm](Plugin-Scm) - SCM integration module - builds directly from Git or Svn
 * [selinux](Plugin-SELinux) - on SELinux enabled box, this plugin will pretend, that SELinux is disabled in build environment
