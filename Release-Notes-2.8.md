@@ -11,7 +11,6 @@ The following contributors contributed to this release:
 
   * Adam Williamson
   * Miroslav Suchý
-  * Pavel Raiskup
   * Timm Bäde
 
 Thank you!
