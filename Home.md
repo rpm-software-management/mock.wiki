@@ -8,7 +8,7 @@ Mock is capable of building SRPMs from source configuration management if the `m
 
 ## Scope
 
- * Mock is a `rpmbuild(8)` wrapper. Mock tries to simplify some steps, which would otherwise be boring or complicated.
+ * Mock is a [`rpmbuild(8)`](https://linux.die.net/man/8/rpmbuild) wrapper. Mock tries to simplify some steps, which would otherwise be boring or complicated.
  * Mock runs `rpmbuild(8)` in an isolated environment consisting of a minimal set of packages.
  * Mock helps you find missing `BuildRequires` - if it is missing and package needs it, then the build fails.
  * Mock can build packages for various platforms and architectures. Some combinations of hosts and targets may need an additional configuration depending on your host platform.
