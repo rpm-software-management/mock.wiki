@@ -171,9 +171,9 @@ Note that you can track the progress of mock using the logs stored in `/var/lib/
 
 ## Mock inside Podman, Fedora Toolbox or Docker container
 
-By default, Mock uses systemd-nspawn to isolate the build in chroot.  This is
+By default, Mock uses [systemd-nspawn](https://www.freedesktop.org/software/systemd/man/systemd-nspawn.html) to isolate the build in chroot.  This is
 not necessary though if you run Mock inside a container, and Mock is the only
-service running there.  NB spawning **containers  inside containers** isn't
+service running there.  NB spawning **containers inside containers** isn't
 implemented in Mock, so switching to `--isolation=simple` is mandatory.  Mock
 is, though, able to automatically detect a container environment, and switch to
 `--isolation=simple`.
@@ -210,7 +210,7 @@ docker run --cap-add=SYS_ADMIN ...
 ```
 
 :warning: Please note that Mock run inside of Docker container skips unsharing
-of a namespace, so it runs in the same namespace as any another program in the
+of a namespace, so it runs in the same namespace as any other program in the
 same container.  That means you should not run any other application inside of
 that container.  Mock prints warning about this.  You can suppress this warning
 when you put in the config
