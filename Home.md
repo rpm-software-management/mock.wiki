@@ -113,9 +113,9 @@ All users that are to use mock must be added to the *mock* group.
 
 :notebook:  To have this change take effect you have to either log out and log back in or run command `newgrp -`
 
-Configuration files are in `/etc/mock`.  Mock versions 0.8.0 and higher cache the downloaded rpm packages (via the `yum_cache` plugin), which speeds up subsequent builds by a considerable margin. Nevertheless, you may wish to change the default configuration to point to local repositories to speed up builds (see [note below](#using-file-urls-in-configs)).
+Configuration files are in `/etc/mock`.  Mock caches the downloaded rpm packages (via the `yum_cache` plugin), which speeds up subsequent builds by a considerable margin. Nevertheless, you may wish to change the default configuration to point to local repositories to speed up builds (see [note below](#generate-custom-config-file)).
 
-By default, builds are done in `/var/lib/mock`, so be sure you have room. Starting with mock 0.8.0 and higher, you can change this via the `basedir` config option.
+By default, builds are done in `/var/lib/mock`, so be sure you have room there. You can change this via the `basedir` config option.
 
 ## Plugins
 
@@ -178,11 +178,11 @@ implemented in Mock, so switching to `--isolation=simple` is mandatory.  Mock
 is, though, able to automatically detect a container environment, and switch to
 `--isolation=simple`.
 
-One can even run Mock in unprivileged rootless Podman container without any special tweaks - the only necessary step is to run the
+One can even run Mock in an unprivileged rootless Podman container without any special tweaks - the only necessary step is to run the
 container with `--privileged` option.  Read the podman-run manual page for more
 info, but `--privileged` - by the Podman nature - can not give the process more
 permissions than the UID running the podman process already has; in other
-words - `podman run --privileged` is completely different thing from
+words - `podman run --privileged` is a completely different thing from
 `docker run --privileged`!
 
 So simply, as any **non-privileged user**, do:
