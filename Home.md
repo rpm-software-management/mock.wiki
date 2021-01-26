@@ -252,10 +252,6 @@ The order of reading and evaluating configuration files is:
 1. `~/.mock/user.cfg`
 1. `~/.config/mock.cfg` (since `mock-1.2.15`)
 
-### Using `file://` URLs in configs
-
-Since version [1.4.1](Release-Notes-1.4.1) you cannot use `file://` in `baseurl` in Mock config's. If you want to use your local repo, you have to make it available inside of the chroot using [`bind_mount` plugin](Plugin-BindMount). This has been fixed and automatically handled in 1.4.20.
-
 ## See Also
 
 * [Using Mock to test package builds](https://fedoraproject.org/wiki/Using_Mock_to_test_package_builds)  has some useful tips for using mock.
