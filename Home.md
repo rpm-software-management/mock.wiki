@@ -80,7 +80,7 @@ Mock is currently being used for all Fedora builds. It is called by [Koji](https
 * [1.2.16](Release-Notes-1.2.16)
 * [1.2.15](Release-Notes-1.2.15)
 * [1.2.14](Release-Notes-1.2.14)
-* [1.2.13](Release-Notes-1.2.13)
+* [1.2.13](Release-Notes-1.2.13) (2016-08-17) 
 
 ### Tarballs
 
