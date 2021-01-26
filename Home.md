@@ -10,7 +10,7 @@ Mock is capable of building SRPMs from source configuration management if the `m
 
  * Mock is a [`rpmbuild(8)`](https://linux.die.net/man/8/rpmbuild) wrapper. Mock tries to simplify some steps, which would otherwise be boring or complicated.
  * Mock runs `rpmbuild(8)` in an isolated environment consisting of a minimal set of packages.
- * Mock helps you find missing `BuildRequires` - if it is missing and package needs it, then the build fails.
+ * Mock helps you find missing [`BuildRequires`](https://rpm-packaging-guide.github.io/#what-is-a-spec-file) - if it is missing and the package needs it, then the build fails.
  * Mock can build packages for various platforms and architectures. Some combinations of hosts and targets may need an additional configuration depending on your host platform.
  * Mock can prepare a fresh build/development environment for specific RPM-based operating systems.
  * Mock needs to execute some tasks under root privileges, therefore malicious RPMs can put your system at risk. Mock is not safe for unknown RPMs. If you want to build packages from untrusted sources, then use some wrapper around Mock like [OBS](https://openbuildservice.org/), [Copr](https://pagure.io/copr/copr/) or run Mock in a virtual machine.
