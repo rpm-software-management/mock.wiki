@@ -25,3 +25,5 @@ INFO: Unable to build arch ppc64le natively on arch x86_64. Setting forcearch to
 Note: Do not confuse `--forcearch` and `--arch` which are very different options.
 
 This has been added to Mock 1.4.11.
+
+Since version 2.0 you do not need to use `--forcearch` as Mock will detect that you want to use different than your native architecture and use qemu-user-static automatically.
