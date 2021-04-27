@@ -2,11 +2,11 @@ Released on - 2021-04-27.
 
 ## Mock 2.10 bugfixes:
 
- * The `podman run` command used to pre-prepare the base mock bootstrap chroot
-   is now called just with `-i`, not with `-i -t` because the new podman
+ * The `podman run` command which is used to pre-prepare the base mock bootstrap chroot
+   is now called just with `-i`, not with `-i -t`.  That's because the new Podman
    variants dislike `-t` when no tty is on the input.
 
- * Fixed traceback for copying the katello configs into the bootstrap chroot,
+ * Fixed traceback for copying the Katello configs into the bootstrap chroot,
    [PR 678][PR#678].
 
  * Mount point handling was fixed;  newly we use the correct and expected
@@ -27,7 +27,7 @@ Released on - 2021-04-27.
 
  * AlmaLinux 8 configs added
 
- * The 'make' package was removed from minimal ELN buildroot.
+ * The 'make' package was removed from the minimal ELN buildroot.
 
 
 The following contributors contributed to this release:
