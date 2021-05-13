@@ -24,6 +24,7 @@ Mock is capable of building SRPMs from source configuration management if the `m
 * [Tarballs](#tarballs)
 * [Download](#download)
 * [Setup](#setup)
+* [Configs](#configs)
 * [Plugins](#plugins)
 * [Features](#features)
 * [Using Mock outside your git sandbox](#using-mock-outside-your-git-sandbox)
@@ -104,6 +105,8 @@ Otherwise, just run
     dnf install mock
 
 For nightly builds, please refer to [developer documentation](https://github.com/rpm-software-management/mock#nightly)
+
+
 ## Setup
 
 All users that are to use mock must be added to the *mock* group.
@@ -117,6 +120,13 @@ All users that are to use mock must be added to the *mock* group.
 Configuration files are in `/etc/mock`.  Mock caches the downloaded rpm packages (via the `yum_cache` plugin), which speeds up subsequent builds by a considerable margin. Nevertheless, you may wish to change the default configuration to point to local repositories to speed up builds (see [note below](#generate-custom-config-file)).
 
 By default, builds are done in `/var/lib/mock`, so be sure you have room there. You can change this via the `basedir` config option.
+
+## Configs
+
+Mock provides `mock-core-configs` with basic configs. Other projects can provide configs. We know of:
+
+* [mock-centos-sig-configs](https://pagure.io/centos-sig-hyperscale/mock-centos-sig-configs)
+
 
 ## Plugins
 
