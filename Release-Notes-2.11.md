@@ -16,14 +16,14 @@ Released on - TBD.
 timeout $(( 60*%_platform_multiplier )) the-long-running-task
 ```
 
-This will wait 60 seconds, but on emulated platforms 600 seconds.
+   This will wait 60 seconds, but on emulated platforms 600 seconds.
 
-If you have slow builder for some architecture, you can put in your config
+   If you have slow builder for some architecture, you can put in your config
 
 ```
 config_opts['macros']['%_platform_multiplier'] = 5
 ```
-to tune up this macro.
+   to tune up this macro.
 
 ## Mock 2.11 bugfixes:
 
