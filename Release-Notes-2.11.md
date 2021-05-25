@@ -7,7 +7,7 @@ Released on - TBD.
 
  * You can use `mock --install 'external:pypi:hwdata'` now. [[PR 733][PR#733]]
 
- * Mock now defines macro `%{_platform_multiplier}` which is set to 1 by default. However, when `[forcearch][forcearch]` is used, then it is set to 10. [[PR 730][PR#730]]
+ * Mock now defines macro `%{_platform_multiplier}` which is set to 1 by default. However, when [forcearch][forcearch] is used, then it is set to 10. [[PR 730][PR#730]]
 
    This can be used to tune timeouts in e.g., `%check` and reflects that emulated platforms can take longer to finish task. Suggested use case can be:
 
