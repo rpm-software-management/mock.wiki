@@ -1,4 +1,4 @@
-Released on - TBD.
+Released on - 2021-06-09
 
                                                                                  
 ## Mock 2.11 features:
@@ -11,33 +11,37 @@ Released on - TBD.
 
    This can be used to tune timeouts in e.g., `%check` and reflects that emulated platforms can take longer to finish task. Suggested use case can be:
 
-```
-%{!?_platform_multiplier:%global _platform_multiplier 1}
-timeout $(( 60*%_platform_multiplier )) the-long-running-task
-```
+    ```
+    %{!?_platform_multiplier:%global _platform_multiplier 1}
+    timeout $(( 60*%_platform_multiplier )) the-long-running-task
+    ```
 
    This will timeout after 60 seconds but on emulated platforms after 600 seconds.
 
    If you have slow builder for some architecture, you can put in your config
 
-```
-config_opts['macros']['%_platform_multiplier'] = 5
-```
+   ```
+   config_opts['macros']['%_platform_multiplier'] = 5
+   ```
+
    to tune up this macro.
 
 ## Mock 2.11 bugfixes:
 
- * TBD
-   [PR 678][PR#678].
+ * Plug-in `compress_logs` now compresses log files even in case of DNF
+   repository failures [[PR 736][PR#736]].
+
+ * Broken "usage" section in `mock --help` output was fixed [[issue 738][#738]].
 
 
-## Mock-core-configs vXXX:
+## Mock-core-configs v34.4:
 
- * centos-stream-8 repositories use mirrorlist now. And have additional repositories which are presented in defautl centos-stream-8 installation [[PR 729][PR#729]]
+ * centos-stream-8 repositories use mirrorlist now. And have additional repositories which are presented in default centos-stream-8 installation [[PR 729][PR#729]]
 
 The following contributors contributed to this release:
 
- * TBD
+ * Neal Gompa
+ * Miroslav Suchý
 
 Thank you!
 
@@ -45,4 +49,6 @@ Thank you!
 [PR#730]: https://github.com/rpm-software-management/mock/pull/730
 [PR#732]: https://github.com/rpm-software-management/mock/pull/732
 [PR#733]: https://github.com/rpm-software-management/mock/pull/733
+[PR#736]: https://github.com/rpm-software-management/mock/pull/736
+[#738]: https://github.com/rpm-software-management/mock/issues/738
 [forcearch]: https://github.com/rpm-software-management/mock/wiki/Feature-forcearch
