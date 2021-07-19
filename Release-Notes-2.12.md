@@ -21,7 +21,7 @@ in mock-core-configs package (see below).
    `mock-core-configs` to proper `mock-filesystem`. [[PR 743][PR#743]]
 
 
-## Mock-core-configs v34.5:
+## Mock-core-configs v34.6:
 
  * CentOS Stream 9 "preview" files added
 
