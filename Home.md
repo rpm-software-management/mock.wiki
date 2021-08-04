@@ -191,7 +191,7 @@ implemented in Mock, so switching to `--isolation=simple` is mandatory.  Mock
 is, though, able to automatically detect a container environment, and switch to
 `--isolation=simple`.
 
-One can even run Mock in an unprivileged rootless Podman container without any special tweaks - the only necessary step is to run the
+One can even run Mock in a rootless Podman container without any special tweaks - the only necessary step is to run the
 container with `--privileged` option.  Read the podman-run manual page for more
 info, but `--privileged` - by the Podman nature - can not give the process more
 permissions than the UID running the podman process already has; in other
