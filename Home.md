@@ -150,7 +150,7 @@ Mock provides `mock-core-configs` with basic configs. Other projects can provide
 * [showrc](Plugin-Showrc) - Log the content of `rpm --showrc` for capturing all defined macros
 * [sign](Plugin-Sign) - call command on the produced rpm
 * [tmpfs](Plugin-Tmpfs) - mount buildroot directory as tmpfs
-* [yum_cache](Plugin-YumCache) - mount `/var/cache/yum` of your host machine to chroot
+* [yum_cache](Plugin-YumCache) - mount `/var/cache/{dnf,yum}` of your host machine to chroot
 
 Plugins can be enabled on command line e.g `--enable-plugin=chroot_scan`. And you can set plugin options using e.g. `'--plugin-option=root_cache:age_check=False'`
 
