@@ -24,6 +24,8 @@ INFO: Unable to build arch ppc64le natively on arch x86_64. Setting forcearch to
 
 Note: Do not confuse `--forcearch` and `--arch` which are very different options.
 
+:warning: `qemu-user-static` emulates **user** space, but cannot emulate **kernel** space. If your package need some architecture specific kernel calls or e.g., is parsing output of `lscpu` then this feature is not for you. :(
+
 This has been added to Mock 1.4.11.
 
 Since version 2.0 you do not need to use `--forcearch` as Mock will detect that you want to use different than your native architecture and use qemu-user-static automatically.
