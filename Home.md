@@ -1,1 +1,1 @@
-Moved to [new page](https://rpm-software-management.github.io/mock/).
+# Moved to [new page](https://rpm-software-management.github.io/mock/).
